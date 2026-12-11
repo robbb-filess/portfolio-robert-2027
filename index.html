@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robert Alan Freitas</title>
+<meta name="claude:search" content="Portfólio de design gráfico de Robert Alan Freitas, estudante de Publicidade e Propaganda. Página única com títulos em serifa, papel granulado, faixas em looping que reagem à rolagem e adesivos arrastáveis. Os projetos ficam num mural de stickers de rua com filtro por categoria e janela de detalhes. Tem seções Sobre e Contato com botão para copiar o e-mail.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Plano: editorial com alma de rua. Base clara e neutra, roxo como destaque, preto nas letras, laranja só em pontos mínimos.
+   Papel com grão, bordas rasgadas, faixas que rodam com a rolagem, títulos em movimento e um mural escuro de stickers nos projetos.
+   Títulos em Instrument Serif, tags em Space Grotesk, texto em Montserrat. */
+:root{
+  --ink:#18181D; --white:#FFFFFF; --paper:#F4F3F1; --tint:#E6DEFA; --purple:#7B2CFF; --orange:#FF6A13;
+  --line:rgba(24,24,29,.2);
+  --f-serif:'Instrument Serif','Playfair Display',Georgia,serif;
+  --f-wide:'Space Grotesk','Syne','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --hard:5px 5px 0 var(--ink);
+  --torn:polygon(0 12px,6% 0,14% 10px,25% 0,38% 12px,52% 0,66% 10px,80% 0,92% 12px,100% 0,100% calc(100% - 12px),92% 100%,80% calc(100% - 10px),66% 100%,52% calc(100% - 12px),38% 100%,25% calc(100% - 10px),14% 100%,6% calc(100% - 12px),0 100%);
+  --tear:polygon(0 0,100% 0,100% 80%,96% 94%,90% 78%,84% 96%,77% 80%,70% 95%,62% 78%,55% 97%,47% 80%,40% 95%,33% 78%,25% 96%,18% 80%,10% 95%,4% 80%,0 92%);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.7;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+body::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;background-image:var(--grain);opacity:.16;mix-blend-mode:multiply}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+img,svg{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.tag{font-family:var(--f-wide);font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+section,.hero{scroll-margin-top:52px}
+
+/* letras animadas dos títulos */
+.ch{display:inline-block;transition:transform .18s,color .18s}
+.ch:hover{transform:rotate(-8deg) scale(1.1);color:var(--purple)}
+.wave .ch{animation:wave 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.22s)}
+@keyframes wave{50%{translate:0 -.07em}}
+.kin.in:not(.wave) .ch{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.04s)}
+@keyframes pop{from{translate:0 .55em;rotate:-12deg}to{translate:0 0;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="chromeG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#7B2CFF"/>
+      <stop offset=".55" stop-color="#FFFFFF"/><stop offset=".82" stop-color="#7B2CFF"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ MENU FIXO ============ -->
+<style>
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{font-family:var(--f-serif);font-size:1.35rem;text-decoration:none;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.logo b{color:var(--purple);font-weight:400}
+.brandbox{display:grid;gap:1px;line-height:1}
+.brandbox .role{font-family:var(--f-wide);font-weight:700;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);white-space:nowrap}
+@media (max-width:420px){.brandbox .role{font-size:.5rem;letter-spacing:.1em}}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav a.lnk{display:block;padding:4px 10px;text-decoration:none;font-family:var(--f-wide);font-weight:700;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:2px solid transparent;transition:transform .15s}
+.nav a.lnk:hover{background:var(--purple);color:var(--white);border-color:var(--ink);transform:rotate(-3deg)}
+@media (max-width:760px){.nav a.lnk{padding:4px 6px;font-size:.64rem;letter-spacing:.1em}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <div class="brandbox"><a class="logo" href="#top">robert alan<b>*</b></a><span class="role">Design &amp; Publicidade</span></div>
+    <nav aria-label="Seções"><ul>
+      <li><a class="lnk" href="#sobre">Sobre</a></li>
+      <li><a class="lnk" href="#projetos">Projetos</a></li>
+      <li><a class="lnk" href="#contato">Contato</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ CAPA ============ -->
+<style>
+.hero{position:relative;padding-block:72px 128px;background:radial-gradient(circle,rgba(123,44,255,.24) 1.3px,transparent 1.8px) 0 0/20px 20px,var(--white)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 32% at 10% 24%,rgba(24,24,29,.1),transparent 70%),radial-gradient(34% 30% at 88% 76%,rgba(123,44,255,.14),transparent 70%)}
+.hero .wrap{position:relative}
+.hud{margin-bottom:14px;color:var(--purple)}
+h1{margin:0;position:relative;isolation:isolate;font-family:var(--f-serif);font-weight:400;text-transform:uppercase;font-size:clamp(3rem,11vw,9rem);line-height:.95;letter-spacing:-.01em;white-space:nowrap;text-shadow:-.035em 0 .06em rgba(24,24,29,.25)}
+h1 .w{display:block;width:max-content;max-width:100%}
+h1 .yr{color:var(--purple);font-size:1.12em;line-height:.9;margin-top:.04em;transform:rotate(-2deg);transform-origin:left center;text-shadow:.03em .03em 0 var(--ink)}
+.strip{position:absolute;z-index:-1;pointer-events:none}
+.s1{left:24%;right:-8%;top:30%;bottom:-9%;background:var(--tint);transform:rotate(-2.4deg);clip-path:polygon(0 12%,6% 2%,22% 8%,41% 0,63% 7%,82% 1%,100% 10%,97% 46%,100% 78%,94% 100%,70% 93%,48% 100%,27% 94%,8% 100%,2% 70%,0 40%)}
+.s2{left:-3%;width:46%;bottom:-2%;height:17%;background:var(--purple);transform:rotate(1.8deg) skewX(-14deg);clip-path:polygon(0 0,100% 10%,95% 100%,5% 86%)}
+.label{position:relative;isolation:isolate;display:inline-block;margin-top:18px;padding:.5rem 1.5rem 1rem 1.1rem;color:var(--white);font-family:var(--f-wide);font-weight:700;font-size:clamp(.9rem,1.8vw,1.1rem);letter-spacing:.06em;transform:rotate(-2deg)}
+.label::before,.label::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--tear)}
+.label::before{background:var(--purple)}
+.label::after{background:var(--ink);transform:translate(7px,6px) rotate(1.6deg);z-index:-2}
+.sub{margin:24px 0 0;font-family:var(--f-wide);font-weight:500;font-size:clamp(.74rem,1.25vw,.9rem);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.scroll{display:inline-grid;place-items:center;margin-top:44px;width:44px;height:44px;border-radius:50%;background:var(--purple);color:var(--white);text-decoration:none;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.scroll:hover{background:var(--ink)}
+
+.sticker{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:5}
+.sticker.grab{cursor:grabbing;z-index:9}
+.sticker svg{display:block;width:100%;height:auto;overflow:visible}
+.star{width:clamp(44px,5.5vw,70px);left:84%;top:16%;filter:drop-shadow(3px 3px 0 var(--ink))}
+.star svg{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.18) rotate(14deg)}}
+.s-bolt{width:clamp(34px,4vw,52px);left:62%;top:64%;transform:rotate(14deg);filter:drop-shadow(3px 3px 0 var(--ink))}
+.s-bolt:hover svg{animation:jit .3s steps(2) infinite}
+@keyframes jit{50%{transform:translate(3px,-3px) rotate(6deg)}}
+.s-disc{width:clamp(64px,8vw,100px);left:78%;top:46%;filter:drop-shadow(4px 4px 0 var(--ink))}
+.s-disc svg{animation:spin 14s linear infinite}
+.s-disc:hover svg{animation-duration:2.5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-ast{width:clamp(38px,4.6vw,60px);left:74%;top:4%;filter:drop-shadow(3px 3px 0 var(--ink))}
+.s-ast svg{animation:spin 9s linear infinite reverse}
+.slot{width:clamp(88px,11vw,130px);aspect-ratio:1;border:2.5px dashed var(--ink);background:rgba(255,255,255,.9);display:grid;place-items:center;padding:6px;text-align:center;font-family:var(--f-wide);font-weight:500;font-size:.78rem;line-height:1.2;color:var(--ink)}
+.spark{position:fixed;width:14px;height:14px;pointer-events:none;z-index:70;animation:sparkfade .8s forwards}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes sparkfade{to{transform:translateY(24px) rotate(120deg) scale(.1);opacity:0}}
+@media (max-width:760px){
+  .hero{padding-block:48px 80px}
+  .hero .wrap{padding-bottom:104px}
+  .sub{white-space:normal;letter-spacing:.1em}
+  .s-disc{left:auto;top:auto;bottom:14px;right:6%;width:58px}
+  .s-bolt{left:auto;top:auto;bottom:20px;right:32%;width:30px}
+  .s-ast{left:auto;top:auto;bottom:16px;right:50%;width:38px}
+  .star{left:auto;top:auto;bottom:18px;right:68%;width:42px}
+}
+</style>
+<div class="hero" id="hero">
+  <div class="wrap">
+    <div class="hud tag">sys://portfolio — 2027</div>
+    <h1 class="kin wave" aria-label="Portfólio 2027">
+      <span class="strip s1 drift" data-drift=".05" aria-hidden="true"></span>
+      <span class="strip s2" aria-hidden="true"></span>
+      <span class="w">Portfólio</span>
+      <span class="w yr">2027</span>
+    </h1>
+    <p class="sub">Design &amp; Publicidade</p>
+    <a class="scroll" href="#sobre" aria-label="Ir para Quem eu sou"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M10 3v13M4 10l6 6 6-6"/></svg></a>
+
+    <div class="sticker star" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sparkle" fill="url(#chromeG)" stroke="#18181D" stroke-width="3"/></svg></div>
+    <div class="sticker s-bolt" aria-hidden="true"><svg viewBox="0 0 60 100"><path d="M36 3 6 56h20l-6 41 34-58H34Z" style="fill:var(--purple);stroke:var(--ink);stroke-width:5;stroke-linejoin:round"/></svg></div>
+    <div class="sticker s-disc" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="url(#chromeG)" stroke="#18181D" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#18181D" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#18181D" stroke-width="4"/><circle cx="50" cy="50" r="4" fill="#18181D"/></svg></div>
+    <div class="sticker s-ast" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke-linecap="round"><g stroke="#18181D" stroke-width="26"><path d="M50 10V90M10 50H90M22 22 78 78M78 22 22 78"/></g><g stroke="#7B2CFF" stroke-width="14"><path d="M50 10V90M10 50H90M22 22 78 78M78 22 22 78"/></g></g></svg></div>
+  </div>
+</div>
+
+<!-- faixas em looping: aceleram e invertem conforme a rolagem -->
+<style>
+.bands{position:relative;height:108px;z-index:6;margin-top:-14px}
+.band{position:absolute;left:-14px;right:-14px;overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink)}
+.band .track{display:flex;width:max-content;will-change:transform}
+.band span{font-family:var(--f-wide);font-weight:700;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 24px}
+.band .dot{color:var(--orange);padding-inline:6px}
+.band.a{top:30px;background:var(--ink);color:var(--white);transform:rotate(-1.4deg);z-index:2;box-shadow:0 7px 0 rgba(24,24,29,.22)}
+.band.b{top:8px;background:var(--purple);color:var(--white);transform:rotate(1.7deg);z-index:1}
+.band.b .dot{color:var(--white)}
+</style>
+<div class="bands" aria-hidden="true">
+  <div class="band b"><div class="track"></div></div>
+  <div class="band a"><div class="track"></div></div>
+</div>
+
+<!-- ============ QUEM EU SOU ============ -->
+<style>
+section{position:relative;padding-block:clamp(88px,12vw,148px)}
+.h2{margin:0 0 30px;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.05;letter-spacing:-.02em}
+.h2 em{font-style:italic;color:var(--purple)}
+.h2 small{display:block;margin-top:16px;font-family:var(--f-wide);font-style:normal;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+/* faixa assimétrica atrás de palavras do título */
+.hl{position:relative;display:inline-block;isolation:isolate;white-space:nowrap}
+.hl::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+.hl.a::before{left:-4%;right:-10%;top:46%;bottom:-6%;background:var(--tint);transform:rotate(-1.6deg);clip-path:polygon(0 14%,8% 0,30% 10%,55% 2%,82% 12%,100% 4%,96% 54%,100% 92%,74% 100%,48% 90%,22% 100%,4% 90%,1% 52%)}
+.hl.b::before{left:-5%;right:-14%;top:50%;bottom:-8%;background:var(--purple);transform:rotate(1.3deg);clip-path:polygon(0 8%,12% 0,36% 12%,60% 2%,88% 10%,100% 0,97% 50%,100% 96%,70% 88%,44% 100%,18% 90%,2% 100%,4% 50%)}
+.hl.c::before{left:-6%;right:-4%;top:40%;bottom:-10%;background:var(--ink);transform:rotate(-2.2deg);clip-path:polygon(0 0,18% 10%,42% 0,70% 12%,100% 2%,96% 60%,100% 100%,76% 88%,50% 100%,24% 90%,2% 100%,5% 55%)}
+.ex{display:inline-block;background:var(--tint);color:var(--purple);border:1.5px solid var(--purple);padding:1px 9px;font-family:var(--f-wide);font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;transform:rotate(-1.5deg)}
+.ghost{position:absolute;pointer-events:none;user-select:none;z-index:0;font-family:var(--f-serif);font-style:italic;line-height:.8;font-size:clamp(7rem,22vw,18rem)}
+
+#sobre{background:linear-gradient(rgba(123,44,255,.08) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(123,44,255,.08) 1px,transparent 1px) 0 0/44px 44px,radial-gradient(34% 28% at 92% 18%,rgba(24,24,29,.08),transparent 70%),radial-gradient(30% 26% at 6% 82%,rgba(123,44,255,.12),transparent 70%),var(--paper);overflow:clip;margin-top:-30px;padding-top:clamp(110px,13vw,160px)}
+#sobre .ghost{right:-1vw;top:50px;color:var(--ink);opacity:.09;filter:blur(2px);text-shadow:-.05em 0 .06em var(--ink)}
+.about{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px 80px;align-items:start}
+.photo-wrap{position:relative;max-width:380px;margin-top:24px;transform:rotate(-2.5deg);filter:drop-shadow(8px 8px 0 var(--ink))}
+.photo{aspect-ratio:4/5;border:3px solid var(--ink);display:grid;place-items:center;text-align:center;color:var(--ink);clip-path:polygon(0 3%,8% 0,30% 2.5%,55% 0,80% 3%,100% 0,100% 97%,78% 100%,50% 97%,22% 100%,0 97%);background:radial-gradient(circle,rgba(24,24,29,.6) 1.3px,transparent 1.8px) 0 0/9px 9px,linear-gradient(160deg,var(--white) 0%,rgba(123,44,255,.42) 100%)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.photo span{font-family:var(--f-serif);font-style:italic;font-size:1.5rem;line-height:1.2;padding:14px 22px;background:var(--white);border:2px solid var(--ink);transform:rotate(3deg)}
+.tape2{position:absolute;top:-12px;left:24px;background:var(--orange);color:var(--ink);padding:1px 14px;font-size:.62rem;z-index:2;transform:rotate(-3deg);border:1.5px solid var(--ink)}
+.stamp{position:absolute;right:-12px;bottom:-26px;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:.58rem;background:var(--white);padding:5px 9px;border:2px solid var(--ink);transform:rotate(2.5deg)}
+.barcode{width:60px;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+.card{background:var(--white);border:2.5px solid var(--ink);box-shadow:var(--hard);padding:22px 24px;margin-top:4px}
+.card p{margin:0 0 14px;max-width:54ch;font-size:.86rem;line-height:1.85}
+.card p:last-child{margin-bottom:0}
+.h3{margin:44px 0 18px;font-family:var(--f-wide);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+.soft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.soft li{display:flex;align-items:center;gap:14px;min-width:0;background:var(--white);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 14px;transition:transform .15s,box-shadow .15s}
+.soft li:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--purple)}
+.soft .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;font-family:var(--f-wide);font-weight:700;font-size:.9rem;background:var(--purple);color:var(--white);border:2px solid var(--ink)}
+.soft .ic.logo{background:none;border:0;padding:0}
+.soft .ic.logo svg{display:block}
+.soft b{display:block;font-family:var(--f-wide);font-weight:700;font-size:.82rem;line-height:1.2}
+.soft small{display:block;font-size:.68rem;line-height:1.4;opacity:.78}
+.soft li.add{border-style:dashed;box-shadow:none;background:transparent;font-family:var(--f-wide);font-size:.78rem;justify-content:center;min-height:62px;color:var(--purple)}
+.tl-wrap{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 80px;margin-top:24px}
+.tl h3{margin:0 0 28px;display:inline-block;font-family:var(--f-serif);font-weight:400;font-size:1.6rem;line-height:1.1;background:var(--ink);color:var(--white);padding:3px 16px;transform:rotate(-1.5deg)}
+.tl ol{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--ink);display:grid;gap:30px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-36px;top:.4em;width:14px;height:14px;border:2.5px solid var(--ink);border-radius:50%;background:var(--purple)}
+.tl .per{display:block;font-family:var(--f-wide);font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.tl .t{display:block;font-family:var(--f-wide);font-weight:700;font-size:.95rem;line-height:1.3}
+.tl .loc{display:block;font-size:.8rem;opacity:.8}
+.tl .d{display:block;margin-top:6px;max-width:48ch;font-size:.78rem;line-height:1.65}
+.tl + .tl{margin-top:44px}
+.tl-col{display:block;min-width:0}
+@media (max-width:760px){
+  .about{grid-template-columns:minmax(0,1fr);gap:56px}
+  .photo-wrap{max-width:300px}
+  .tl-wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+  .sticker.desk{display:none}
+}
+</style>
+<section id="sobre">
+  <div class="ghost drift" data-drift="-.07" aria-hidden="true">sobre</div>
+  <div class="wrap">
+    <div class="about">
+      <div class="photo-wrap">
+        <div class="photo"><img id="fotoPerfil" alt="Robert Alan sorrindo, de gorro claro e moletom, sentado em uma lanchonete" width="612" height="919"></div>
+        <div class="stamp tag"><span class="barcode" aria-hidden="true"></span><span>created in 2027</span></div>
+      </div>
+
+      <div class="about-text">
+        <h2 class="h2 kin">Quem <span class="hl a"><em>eu</em> sou</span></h2>
+        <div class="card">
+          <p>Sou o Robert Alan, designer gráfico e estudante de Publicidade e Propaganda. Sou especialista em comunicação visual e identidade de marcas, com experiência em posts para redes sociais, interfaces web, materiais impressos e audiovisual. Gosto de unir design e tecnologia para criar soluções que funcionam, e uso ferramentas de IA para dar mais agilidade ao processo criativo.</p>
+        </div>
+
+        <h3 class="h3">Softwares que domino</h3>
+        <!-- Para incluir outro software, copie um bloco <li> e mude a sigla, o nome e a descrição. -->
+        <ul class="soft">
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#001E36" stroke="#31A8FF" stroke-width="2"/><text x="20" y="26.5" font-size="17" fill="#31A8FF" font-family="Space Grotesk,Arial,sans-serif" font-weight="700" text-anchor="middle">Ps</text></svg></span><span><b>Adobe Photoshop</b><small>edição e manipulação de imagem</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#330000" stroke="#FF9A00" stroke-width="2"/><text x="20" y="26.5" font-size="17" fill="#FF9A00" font-family="Space Grotesk,Arial,sans-serif" font-weight="700" text-anchor="middle">Ai</text></svg></span><span><b>Adobe Illustrator</b><small>ilustração, vetor e logotipos</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#fff" stroke="#18181D" stroke-width="2"/><g transform="translate(13.5 6.5) scale(.5)"><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19V19H9.5A9.5 9.5 0 0 1 0 9.5Z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19Z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5A9.5 9.5 0 0 1 0 47.5Z"/></g></svg></span><span><b>Figma</b><small>interfaces web e UI/UX</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="cvg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00C4CC"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#cvg)" stroke="#18181D" stroke-width="2"/><path d="M26.5 14.5A8.5 8.5 0 1 0 26.5 25.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span><b>Canva</b><small>posts e peças rápidas para redes</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#00A94F" stroke="#18181D" stroke-width="2"/><text x="20" y="25.5" font-size="13" fill="#fff" font-family="Space Grotesk,Arial,sans-serif" font-weight="700" text-anchor="middle">CDR</text></svg></span><span><b>CorelDRAW</b><small>layout e materiais impressos</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#000" stroke="#18181D" stroke-width="2"/><path d="M11 13 29 27M29 13 11 27" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M11 20h5M24 20h5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span><b>CapCut</b><small>edição de vídeo e motion</small></span></li>
+          <li><span class="ic logo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#7B2CFF" stroke="#18181D" stroke-width="2"/><path d="M18 9c1.2 6.2 3.3 8.3 9.5 9.5-6.2 1.2-8.3 3.3-9.5 9.5-1.2-6.2-3.3-8.3-9.5-9.5C14.7 17.3 16.8 15.2 18 9Z" fill="#fff"/><path d="M29 24c.6 3 1.6 4 4.5 4.5-2.9.5-3.9 1.5-4.5 4.5-.6-3-1.6-4-4.5-4.5 2.9-.5 3.9-1.5 4.5-4.5Z" fill="#fff"/></svg></span><span><b>Ferramentas de IA</b><small>criação de imagens e processos criativos</small></span></li>
+        </ul>
+      </div>
+
+      <div class="tl-wrap">
+        <div class="tl">
+          <h3>Experiência profissional</h3>
+          <ol>
+            <li><span class="per">Set/2026 — Atual</span><span class="t">Designer Gráfico</span><span class="loc">Agência Elohim</span><span class="d">Atuação terceirizada, com demandas recebidas via Trello e plataforma interna. Atendi clientes de grande porte, como a SulAmérica. Criação de carrosséis estratégicos, banners, materiais impressos e conteúdos animados, com foco em prazo e consistência visual.</span></li>
+            <li><span class="per">Abr/2026 — Out/2026</span><span class="t">Designer Gráfico (Estágio)</span><span class="loc">Haddad Uniformes</span><span class="d">Layouts de uniformes corporativos, promocionais e esportivos, adaptação de identidades visuais e preparação de arquivos para produção, com contato direto com os clientes.</span></li>
+            <li><span class="per">2024 — Atual</span><span class="t">Designer Freelancer</span><span class="loc">Autônomo</span><span class="d">Posts, interfaces web, identidade visual, materiais impressos e gravação e edição de vídeos, negociando prazos e entregando soluções personalizadas.</span></li>
+          </ol>
+        </div>
+        <div class="tl-col">
+          <div class="tl">
+            <h3>Formação acadêmica</h3>
+            <ol>
+              <li><span class="per">Em andamento · 4º período</span><span class="t">Bacharelado em Publicidade e Propaganda</span><span class="loc">UniLaSalle</span></li>
+              <li><span class="per">Concluído</span><span class="t">Especialização em Design de Marca</span><span class="loc">Edson Motta</span></li>
+              <li><span class="per">Concluído</span><span class="t">Tecnólogo em Análise e Desenvolvimento de Software</span><span class="loc">Uniamérica</span></li>
+            </ol>
+          </div>
+          <div class="tl">
+            <h3>Idiomas</h3>
+            <ol>
+              <li><span class="per">Intermediário · A2–B1</span><span class="t">Inglês</span></li>
+              <li><span class="per">Básico</span><span class="t">Espanhol</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sticker s-ast desk" style="left:auto;right:6%;top:64px;width:54px" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke-linecap="round"><g stroke="#18181D" stroke-width="26"><path d="M50 10V90M10 50H90M22 22 78 78M78 22 22 78"/></g><g stroke="#7B2CFF" stroke-width="14"><path d="M50 10V90M10 50H90M22 22 78 78M78 22 22 78"/></g></g></svg></div>
+</section>
+
+<!-- ============ PROJETOS: mural de stickers de rua ============ -->
+<style>
+#projetos{margin-top:-34px;padding-top:clamp(120px,14vw,170px);clip-path:var(--torn);color:var(--white);overflow:hidden;
+  background:radial-gradient(circle,rgba(255,255,255,.07) 1.4px,transparent 1.9px) 0 0/18px 18px,radial-gradient(42% 30% at 14% 8%,rgba(123,44,255,.42),transparent 70%),radial-gradient(36% 30% at 92% 78%,rgba(123,44,255,.3),transparent 70%),var(--ink)}
+#projetos .wrap{position:relative;z-index:1}
+#projetos .ghost{left:-2vw;top:70px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);font-size:clamp(7rem,24vw,20rem)}
+#projetos .h2 .ch:hover{color:var(--tint)}
+.hello{right:6%;top:112px;width:150px;background:var(--white);color:var(--ink);text-align:center;border-radius:8px;overflow:hidden;transform:rotate(-7deg);box-shadow:0 0 0 4px var(--white),7px 9px 0 4px rgba(0,0,0,.45)}
+.hello b{display:block;background:var(--purple);color:var(--white);font-family:var(--f-wide);font-weight:700;font-size:1.25rem;letter-spacing:.12em;padding:4px 0 2px}
+.hello small{display:block;font-family:var(--f-wide);font-weight:700;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding-top:4px}
+.hello i{display:block;font-family:var(--f-serif);font-size:1.7rem;line-height:1.1;padding:2px 6px 12px}
+.round{right:24%;top:74px;width:96px;aspect-ratio:1;border-radius:50%;background:var(--purple);color:var(--white);border:4px solid var(--white);display:grid;place-content:center;text-align:center;font-family:var(--f-wide);font-weight:700;font-size:.95rem;line-height:1.2;transform:rotate(12deg);box-shadow:5px 7px 0 rgba(0,0,0,.45)}
+.round small{font-size:.6rem;letter-spacing:.2em}
+.new{right:3%;top:290px;background:var(--orange);color:var(--ink);font-family:var(--f-wide);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border:3px solid var(--white);border-radius:99px;transform:rotate(10deg);box-shadow:4px 6px 0 rgba(0,0,0,.45)}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.chips.sub{margin:0 0 40px;padding-left:16px;border-left:3px solid var(--purple)}
+.chips[hidden]{display:none}
+.chip{font-family:var(--f-wide);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;background:var(--white);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--purple);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.chip:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--purple)}
+.chip[aria-pressed="true"]{background:var(--purple);color:var(--white);border-color:var(--white);transform:rotate(-2.5deg)}
+.chips.sub .chip{font-size:.64rem;padding:6px 12px;box-shadow:3px 3px 0 var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;align-items:start;gap:64px 38px;margin-top:56px}
+.chips + .grid,.chips.sub + .grid{margin-top:0}
+
+/* sticker: contorno branco recortado, canto descolando, etiqueta colada */
+.proj{appearance:none;font:inherit;text-align:left;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;position:relative;display:block;min-width:0;
+  filter:drop-shadow(0 6px 0 rgba(0,0,0,.45)) drop-shadow(0 14px 14px rgba(0,0,0,.35));transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+.proj.r169{grid-column:span 2}
+.proj:nth-child(6n+1){transform:rotate(-1.6deg)}
+.proj:nth-child(6n+2){transform:rotate(1.2deg) translateY(6px)}
+.proj:nth-child(6n+3){transform:rotate(-.8deg)}
+.proj:nth-child(6n+4){transform:rotate(1.8deg) translateY(-4px)}
+.proj:nth-child(6n+5){transform:rotate(-1.4deg) translateY(5px)}
+.proj:nth-child(6n){transform:rotate(.9deg)}
+.proj:hover,.proj:focus-visible{transform:rotate(0) scale(1.05) translateY(-8px);z-index:4}
+.proj[hidden]{display:none}
+.proj .sk{position:relative;display:flex;flex-direction:column;background:var(--white);padding:9px;border-radius:24px 30px 20px 32px;clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),calc(100% - 32px) 100%,0 100%)}
+.proj .sk::after{content:"";position:absolute;right:0;bottom:0;width:32px;height:32px;background:linear-gradient(135deg,#d8d3ea 50%,transparent 50%);filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.25));transition:width .25s,height .25s}
+.proj:hover .sk::after{width:46px;height:46px}
+.badge{position:absolute;left:-12px;top:-14px;z-index:3;background:var(--purple);color:var(--white);font-family:var(--f-wide);font-weight:700;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border:2px solid var(--white);transform:rotate(-6deg);box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.proj:nth-child(even) .badge{transform:rotate(5deg);left:auto;right:-10px}
+.proj .meta{padding:14px 8px 12px;display:grid;gap:8px}
+.proj .ttl{font-family:var(--f-serif);font-size:1.4rem;line-height:1.1;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.tags i{font-style:normal;font-family:var(--f-wide);font-size:.62rem;font-weight:500;border:1.5px solid var(--ink);padding:0 8px;letter-spacing:.08em;text-transform:uppercase}
+.tags i.sub{background:var(--purple);border-color:var(--purple);color:var(--white)}
+.morewrap{display:flex;justify-content:center;margin:34px 0 0}
+.more{font-family:var(--f-wide);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;background:var(--purple);color:var(--white);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.more:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--ink)}
+.more[hidden]{display:none}
+.empty{margin:24px 0 0;font-family:var(--f-serif);font-size:1.4rem}
+@media (max-width:999px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559px){.grid{grid-template-columns:minmax(0,1fr)}.proj.r169{grid-column:auto}}
+
+/* capas de exemplo, feitas em CSS. Trocar por imagens depois. */
+.art{position:relative;overflow:hidden;border:2.5px solid var(--ink);border-radius:15px;display:grid;place-items:center}
+.art.r45{aspect-ratio:4/5}
+.art.r169{aspect-ratio:16/9}
+.art.r11{aspect-ratio:1/1}
+.art em{position:relative;z-index:2;font-style:normal;font-family:var(--f-serif);font-size:clamp(2rem,5vw,3rem);line-height:.9;text-align:center;padding:0 10px}
+.art::before,.art::after{content:"";position:absolute}
+.art.img{background:var(--bg,#fff)}
+.art.img img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;padding:9%}
+.art.img img{box-sizing:border-box}
+.art.img:not(.gal) img{position:absolute;inset:0}
+.art.img.full img,.art.img.full.r169 img{padding:0}
+.art.img.cover img{padding:0;object-fit:cover;object-position:var(--pos,50% 40%)}
+.art.gal{display:block}
+.gs{display:contents}
+.gal video{position:absolute;inset:0;background:#18181D}
+.gal.tall .gs{display:block;position:absolute;inset:0;overflow-y:auto}
+.gal.tall .gs img{position:static;height:auto;width:100%;object-fit:initial;box-sizing:border-box}
+.art.gal img,.gal video{width:100%;height:100%;padding:3%;box-sizing:border-box;object-fit:contain}
+.gnav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;font:700 .85rem/1 var(--f-wide);background:rgba(255,255,255,.82);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:none;cursor:pointer;padding:0;opacity:.8;transition:opacity .15s,background .15s}
+.gnav:hover,.gnav:focus-visible{opacity:1;background:var(--purple);color:var(--white)}
+.gnav.prev{left:6px}.gnav.next{right:6px}
+.gcount{position:absolute;left:50%;bottom:10px;z-index:4;transform:translateX(-50%);font-family:var(--f-wide);font-weight:700;font-size:.66rem;letter-spacing:.14em;background:var(--ink);color:var(--white);padding:3px 12px;border:2px solid var(--white)}
+.dlg .art.gal{min-height:clamp(380px,72vh,680px)}
+.pgs{position:absolute;right:14px;top:14px;z-index:3;font-family:var(--f-wide);font-weight:700;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--white);padding:2px 9px;border:2px solid var(--white)}
+.art.img.r169 img{padding:7% 8%}
+.a-posts{background:var(--purple)}
+.a-posts::before{width:54%;aspect-ratio:1;border-radius:50%;background:var(--white);left:-8%;top:-8%}
+.a-posts::after{width:36%;aspect-ratio:1;background:var(--ink);right:8%;bottom:-4%;transform:rotate(18deg)}
+.a-posts em{color:var(--white)}
+.a-logo{background:var(--tint)}
+.a-logo::before{width:46%;aspect-ratio:1;border-radius:50%;background:var(--purple)}
+.r169.a-logo::before{width:auto;height:70%}
+.a-logo em{color:var(--white);font-size:clamp(2.4rem,7vw,3.8rem)}
+.a-ident{background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px}
+.a-ident::before{inset:16% 26%;background:linear-gradient(135deg,var(--white) 0%,var(--purple) 42%,var(--white) 55%,var(--purple) 82%,var(--white) 100%);transform:rotate(-5deg)}
+.a-ident em{color:var(--ink);font-size:clamp(2.6rem,7vw,4rem)}
+.a-idv{background:var(--paper);background-image:linear-gradient(rgba(24,24,29,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(24,24,29,.14) 1px,transparent 1px);background-size:20px 20px}
+.a-idv::before{width:40%;aspect-ratio:1;background:var(--purple);transform:rotate(-8deg);left:14%;top:18%}
+.a-idv::after{width:22%;aspect-ratio:1;border-radius:50%;background:var(--ink);right:14%;bottom:14%}
+.r169.a-idv::before{width:auto;height:62%}
+.r169.a-idv::after{width:auto;height:40%}
+.a-idv em{color:var(--white);font-size:clamp(2rem,5.5vw,3rem);margin:-10% 0 0 -22%}
+.a-brand{background:var(--purple);background-image:radial-gradient(circle,rgba(255,255,255,.3) 1.6px,transparent 2.2px);background-size:12px 12px}
+.a-brand::before{width:56%;aspect-ratio:1;border-radius:50%;background:var(--white)}
+.r169.a-brand::before{width:auto;height:84%}
+.a-brand em{color:var(--purple);font-size:clamp(2.6rem,7vw,4rem)}
+.a-slides{background:var(--tint)}
+.a-slides::before{width:60%;height:54%;background:var(--white);border:2px solid var(--ink);box-shadow:-12px -10px 0 var(--purple);transform:rotate(3deg)}
+.a-slides::after{width:30%;height:3px;background:var(--ink);left:35%;top:62%;box-shadow:0 12px 0 var(--ink),0 24px 0 var(--ink)}
+.a-slides em{display:none}
+.a-print{background:var(--paper);background-image:radial-gradient(circle,var(--purple) 2.4px,transparent 3px);background-size:14px 14px}
+.a-print::before{inset:auto 0 14% 0;height:32%;background:var(--ink)}
+.a-print em{color:var(--white);align-self:end;margin:0 0 19%;padding:0;position:relative;z-index:3;font-size:clamp(1.8rem,5vw,2.6rem)}
+.a-foto{background:var(--ink)}
+.a-foto::before{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 16%,var(--purple) 17% 30%,var(--white) 31% 33%,var(--ink) 34% 50%,var(--white) 51% 60%,var(--ink) 61%)}
+.r169.a-foto::before{width:auto;height:84%}
+.a-foto::after{width:9%;aspect-ratio:1;background:var(--orange);border-radius:50%;right:14%;top:14%}
+.a-foto em,.a-dir em,.a-manual em,.a-ilus em{display:none}
+.a-dir{background:repeating-linear-gradient(45deg,var(--ink) 0 14px,var(--purple) 14px 28px)}
+.a-dir::before{width:32%;aspect-ratio:1;background:var(--white);border-radius:50%}
+.r169.a-dir::before{width:auto;height:58%}
+.a-dir::after{border-left:28px solid var(--ink);border-top:18px solid transparent;border-bottom:18px solid transparent;left:50%;top:50%;transform:translate(-30%,-50%);z-index:2}
+.a-manual{background:var(--ink)}
+.a-manual::before{width:46%;height:64%;background:var(--white);box-shadow:inset 16px 0 0 var(--purple),8px 8px 0 rgba(123,44,255,.55);transform:rotate(-4deg)}
+.r169.a-manual::before{width:30%;height:76%}
+.a-manual::after{width:20%;height:3px;background:var(--ink);left:41%;top:42%;box-shadow:0 11px 0 var(--ink),0 22px 0 var(--ink);transform:rotate(-4deg)}
+.a-ilus{background:var(--paper)}
+.a-ilus::before{width:58%;aspect-ratio:1;background:var(--purple);border-radius:60% 40% 55% 45%;left:8%;top:12%}
+.a-ilus::after{width:38%;aspect-ratio:1;background:var(--ink);border-radius:45% 55% 40% 60%;right:8%;bottom:8%}
+.r169.a-ilus::before{width:auto;height:76%}
+.r169.a-ilus::after{width:auto;height:56%}
+
+dialog{width:min(900px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--purple);background:var(--white);color:var(--ink);overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(24,24,29,.7)}
+.dlg{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.dlg .art{aspect-ratio:auto;min-height:320px;height:100%;border:0;border-right:3px solid var(--ink);border-radius:0}
+.dlg .body{padding:32px 28px;display:grid;gap:14px;align-content:start}
+.dlg h3{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1;letter-spacing:-.01em}
+.dlg h4{margin:6px 0 6px;font-family:var(--f-wide);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+.dlg ul{margin:0;padding-left:1.2em;font-size:.84rem}
+.dlg p{font-size:.86rem}
+.dlg .x{position:absolute;right:12px;top:12px;z-index:5;font-family:var(--f-wide);font-weight:700;font-size:.75rem;background:var(--white);color:var(--ink);border:2.5px solid var(--ink);padding:2px 12px;cursor:pointer}
+.dlg .x:hover{background:var(--purple);color:var(--white)}
+@media (max-width:760px){
+  .dlg{grid-template-columns:minmax(0,1fr)}
+  .dlg .art.gal{min-height:min(70vh,520px)}
+  .dlg .art{min-height:220px;border-right:0;border-bottom:3px solid var(--ink)}
+  #projetos .sticker.desk{display:none}
+}
+</style>
+<section id="projetos">
+  <div class="ghost drift" data-drift=".08" aria-hidden="true">projetos</div>
+  <div class="wrap">
+    <h2 class="h2 kin"><span class="hl b">Projetos</span></h2>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="chips sub" id="subchips" role="group" aria-label="Filtrar por tipo" hidden></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nada por aqui ainda.</p>
+    <div class="morewrap"><button type="button" class="more" id="more" hidden>Ver mais</button></div>
+  </div>
+  <div class="sticker hello desk" aria-hidden="true"><b>HELLO</b><small>my name is</small><i>Robert Alan</i></div>
+  <div class="sticker round desk" aria-hidden="true"><span>design*<br><small>2027</small></span></div>
+  <div class="sticker new desk" aria-hidden="true">novo!</div>
+</section>
+
+<!-- ============ RODAPÉ: CONTATO E AGRADECIMENTO ============ -->
+<style>
+#contato{background:radial-gradient(circle,rgba(255,255,255,.12) 1.3px,transparent 1.8px) 0 0/18px 18px,var(--purple);color:var(--white);overflow:clip;clip-path:var(--torn);margin-top:-34px;padding-top:clamp(120px,14vw,170px)}
+#contato .h2 .ch:hover{color:var(--tint)}
+#contato .h2 em{color:var(--white)}
+.big{font-family:var(--f-serif);font-style:italic;font-size:clamp(1.25rem,2.6vw,1.75rem);margin:0 0 44px;max-width:36ch;line-height:1.3}
+.btn{display:inline-block;padding:9px 18px;font-family:var(--f-wide);font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--purple);color:var(--white);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--ink)}
+.btn.alt{background:var(--white);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--white)}
+.rows{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 30px}
+.row{color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 18px;align-items:center;background:var(--white);border:3px solid var(--ink);box-shadow:var(--hard);padding:16px 20px}
+.row:nth-child(2){transform:rotate(.6deg)}
+.row:nth-child(3){transform:rotate(-.6deg)}
+.row.main{grid-column:1/-1}
+.row b{min-width:8ch;font-family:var(--f-wide);font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.row code a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.row code a:hover{color:var(--purple)}
+.row code{font-family:var(--f-wide);font-weight:500;font-size:.9rem;overflow-wrap:anywhere;user-select:all}
+.hint{margin-top:26px;opacity:.85}
+footer{background:var(--ink);color:var(--white);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));position:relative;margin-top:-20px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer .tag{font-size:.62rem}
+footer em{font-family:var(--f-serif);font-style:italic;color:var(--tint);font-size:1rem}
+@media (max-width:760px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row b{grid-column:1/-1}
+}
+/* ===== mais laranja ===== */
+.tl li::before{background:var(--orange)}
+::selection{background:var(--orange);color:var(--ink)}
+h1 .yr{text-shadow:.04em .04em 0 var(--orange)}
+.hud::before{content:"";display:inline-block;width:9px;height:9px;background:var(--orange);border:1.5px solid var(--ink);border-radius:50%;margin-right:9px;vertical-align:1px}
+.scroll{box-shadow:3px 3px 0 var(--orange)}
+.nav a.lnk:hover{background:var(--orange);color:var(--ink)}
+.brandbox .logo b{color:var(--orange)}
+.proj:nth-child(3n+2) .badge{background:var(--orange);color:var(--ink)}
+.proj:nth-child(3n+2) .tags i.sub{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.chips.sub .chip{box-shadow:3px 3px 0 var(--orange)}
+.chip:hover{box-shadow:4px 4px 0 var(--orange)}
+.more{box-shadow:5px 5px 0 var(--orange)}
+.more:hover{box-shadow:7px 7px 0 var(--orange)}
+.s-bolt path{fill:var(--orange)!important}
+/* ===== modal: imagem grande, texto embaixo ===== */
+dialog{width:min(1180px,calc(100% - 24px));max-height:calc(100% - 20px)}
+.dlg{grid-template-columns:minmax(0,1fr)}
+.dlg .art{height:auto;border-right:0;border-bottom:3px solid var(--ink)}
+.dlg .art.gal{min-height:0;height:clamp(420px,78vh,880px)}
+.dlg .art.img:not(.gal){min-height:0;height:clamp(300px,62vh,700px)}
+.dlg .art.gal img,.dlg .gal video{padding:1.2%}
+.dlg .body{padding:16px 24px 22px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px 40px;align-items:start}
+.dlg .bl,.dlg .br{display:grid;gap:8px;align-content:start}
+.dlg h3{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.1}
+.dlg h4{margin:0 0 5px}
+.dlg p{font-size:.78rem;line-height:1.55}
+.dlg ul{font-size:.76rem;line-height:1.5}
+.dlg .tags i{font-size:.58rem}
+.tags{align-items:center}
+@media (max-width:760px){.dlg .body{grid-template-columns:minmax(0,1fr);padding:14px 16px 20px}.dlg .art.gal{height:min(68vh,560px)}}
+</style>
+<section id="contato">
+  <div class="wrap">
+    <h2 class="h2 kin">Obrigado <span class="hl c">pela visita</span></h2>
+    <!-- Troque os textos de exemplo e os endereços (href) pelos seus. -->
+    <div class="rows">
+      <div class="row"><b>E-mail</b><code><a href="mailto:robert.freitasoliveira@hotmail.com">robert.freitasoliveira@hotmail.com</a></code><span class="acts"><a class="btn" href="mailto:robert.freitasoliveira@hotmail.com">Abrir</a><button type="button" class="btn alt" data-copy="robert.freitasoliveira@hotmail.com">Copiar</button></span></div>
+      <div class="row"><b>WhatsApp</b><code>(21) 96475-8974</code><span class="acts"><a class="btn" href="https://wa.me/5521964758974" target="_blank" rel="noopener">Abrir</a><button type="button" class="btn alt" data-copy="(21) 96475-8974">Copiar</button></span></div>
+      <div class="row"><b>LinkedIn</b><code>linkedin.com/in/robert-alan-freitas</code><a class="btn" href="https://www.linkedin.com/in/robert-alan-freitas/" target="_blank" rel="noopener">Abrir</a></div>
+      <div class="row"><b>Behance</b><code>behance.net/Robertfreidacc</code><a class="btn" href="https://www.behance.net/Robertfreidacc" target="_blank" rel="noopener">Abrir</a></div>
+    </div>
+  </div>
+  <div class="sticker s-disc desk" style="left:auto;right:8%;top:84px;width:84px" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="url(#chromeG)" stroke="#18181D" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#18181D" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#18181D" stroke-width="4"/><circle cx="50" cy="50" r="4" fill="#18181D"/></svg></div>
+  <div class="sticker s-bolt desk" style="left:auto;right:5%;top:250px;width:40px" aria-hidden="true"><svg viewBox="0 0 60 100"><path d="M36 3 6 56h20l-6 41 34-58H34Z" style="fill:var(--white);stroke:var(--ink);stroke-width:5;stroke-linejoin:round"/></svg></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="tag">© 2026 Robert Alan Freitas</span><span class="tag">Design e criação: Robert Alan Freitas</span><em>feito de recortes e barulho</em></div>
+</footer>
+
+<dialog id="dlg" aria-label="Detalhes do projeto"></dialog>
+
+<script>
+/* ===== IMAGENS (embutidas). logoNN = logos, foto = foto do Quem eu sou, ilus = ilustração, manNN/cas/toa = páginas dos PDFs, fet = cartão Fetta, bal = ballet, omo = produto Omo, kv/ooh/dooh/ig/pdv = campanha Bazar Styllos x OMO (…ap = peça aplicada), cfN = fotos da campanha ===== */
+const IMGS = {
+"logo01": "images/logo01.webp",
+"logo02": "images/logo02.webp",
+"logo03": "images/logo03.webp",
+"logo04": "images/logo04.webp",
+"logo05": "images/logo05.webp",
+"logo06": "images/logo06.webp",
+"logo07": "images/logo07.webp",
+"logo08": "images/logo08.webp",
+"logo09": "images/logo09.webp",
+"logo10": "images/logo10.webp",
+"logo11": "images/logo11.webp",
+"logo12": "images/logo12.webp",
+"logo13": "images/logo13.webp",
+"foto": "images/foto.webp",
+"ilus": "images/ilus.webp",
+"man01": "images/man01.webp",
+"man02": "images/man02.webp",
+"man03": "images/man03.webp",
+"man04": "images/man04.webp",
+"man05": "images/man05.webp",
+"man06": "images/man06.webp",
+"man07": "images/man07.webp",
+"man08": "images/man08.webp",
+"man09": "images/man09.webp",
+"man10": "images/man10.webp",
+"man11": "images/man11.webp",
+"man12": "images/man12.webp",
+"man13": "images/man13.webp",
+"man14": "images/man14.webp",
+"man15": "images/man15.webp",
+"man16": "images/man16.webp",
+"man17": "images/man17.webp",
+"man18": "images/man18.webp",
+"cas1": "images/cas1.webp",
+"cas2": "images/cas2.webp",
+"toa1": "images/toa1.webp",
+"toa2": "images/toa2.webp",
+"fet1": "images/fet1.webp",
+"fet2": "images/fet2.webp",
+"bal1": "images/bal1.webp",
+"bal2": "images/bal2.webp",
+"bal3": "images/bal3.webp",
+"bal4": "images/bal4.webp",
+"bal5": "images/bal5.webp",
+"omo1": "images/omo1.webp",
+"omo2": "images/omo2.webp",
+"kvap": "images/kvap.webp",
+"kv": "images/kv.webp",
+"oohap": "images/oohap.webp",
+"ooh": "images/ooh.webp",
+"doohap": "images/doohap.webp",
+"dooh": "images/dooh.webp",
+"igap": "images/igap.webp",
+"ig": "images/ig.webp",
+"pdvap": "images/pdvap.webp",
+"pdv1": "images/pdv1.webp",
+"pdv2": "images/pdv2.webp",
+"cf1": "images/cf1.webp",
+"cf2": "images/cf2.webp",
+"cf3": "images/cf3.webp",
+"cf4": "images/cf4.webp",
+"cf5": "images/cf5.webp",
+"cf6": "images/cf6.webp",
+"cf7": "images/cf7.webp",
+"cf8": "images/cf8.webp",
+"cf9": "images/cf9.webp",
+"cr1": "images/cr1.webp",
+"cr2": "images/cr2.webp",
+"cr3": "images/cr3.webp",
+"bfcal": "images/bfcal.webp",
+"bfpos": "images/bfpos.webp",
+"bftote": "images/bftote.webp",
+"bflogo": "images/bflogo.webp",
+"bfcon": "images/bfcon.webp",
+"bffont": "images/bffont.webp",
+"bfcor": "images/bfcor.webp",
+"bfvar": "images/bfvar.webp",
+"bfout": "images/bfout.webp",
+"bfdoor": "images/bfdoor.webp",
+"bfsign": "images/bfsign.webp",
+"bfcard": "images/bfcard.webp",
+"bob01": "images/bob01.webp",
+"bob02": "images/bob02.webp",
+"bob03": "images/bob03.webp",
+"bob05": "images/bob05.webp",
+"bob06": "images/bob06.webp",
+"bob08": "images/bob08.webp",
+"bob09": "images/bob09.webp",
+"bob10": "images/bob10.webp",
+"bob11": "images/bob11.webp",
+"bob12": "images/bob12.webp",
+"bob13": "images/bob13.webp",
+"fz01": "images/fz01.webp",
+"fz02": "images/fz02.webp",
+"fz03": "images/fz03.webp",
+"fz04": "images/fz04.webp",
+"fz05": "images/fz05.webp",
+"fz06": "images/fz06.webp",
+"fz07": "images/fz07.webp",
+"fz08": "images/fz08.webp",
+"fz09": "images/fz09.webp",
+"fz10": "images/fz10.webp",
+"fz11": "images/fz11.webp",
+"fz12": "images/fz12.webp",
+"fz13": "images/fz13.webp",
+"jk01": "images/jk01.webp",
+"jk02": "images/jk02.webp",
+"jk03": "images/jk03.webp",
+"jk04": "images/jk04.webp",
+"jk05": "images/jk05.webp",
+"jk06": "images/jk06.webp",
+"jk07": "images/jk07.webp",
+"jk08": "images/jk08.webp",
+"jk10": "images/jk10.webp",
+"jk11": "images/jk11.webp",
+"jk12": "images/jk12.webp",
+"jk13": "images/jk13.webp",
+"jk09": "images/jk09.webp",
+"el1": "images/el1.webp",
+"el2": "images/el2.webp",
+"el3": "images/el3.webp",
+"el4": "images/el4.webp",
+"el5": "images/el5.webp",
+"es1": "images/es1.webp",
+"es2": "images/es2.webp",
+"es3": "images/es3.webp",
+"es4": "images/es4.webp",
+"es5": "images/es5.webp",
+"es6": "images/es6.webp",
+"dn1": "images/dn1.webp",
+"dn2": "images/dn2.webp",
+"dn3": "images/dn3.webp",
+"dn4": "images/dn4.webp",
+"dn5": "images/dn5.webp",
+"dn6": "images/dn6.webp",
+"pc1": "images/pc1.webp",
+"pc2": "images/pc2.webp",
+"pm1": "images/pm1.webp",
+"eb1": "images/eb1.webp",
+"eb2": "images/eb2.webp",
+"eb3": "images/eb3.webp",
+"eb4": "images/eb4.webp",
+"eb5": "images/eb5.webp",
+"eb6": "images/eb6.webp",
+"ec1": "images/ec1.webp",
+"ec2": "images/ec2.webp",
+"ec3": "images/ec3.webp",
+"ec4": "images/ec4.webp",
+"ec5": "images/ec5.webp",
+"dv1": "images/dv1.webp",
+"dv2": "images/dv2.webp",
+"dv3": "images/dv3.webp",
+"dv4": "images/dv4.webp",
+"dv5": "images/dv5.webp",
+"dv6": "images/dv6.webp",
+"cf1x": "images/cf1x.webp",
+"cf2x": "images/cf2x.webp",
+"cf3x": "images/cf3x.webp",
+"cf4x": "images/cf4x.webp",
+"cf5x": "images/cf5x.webp",
+"bd1": "images/bd1.webp",
+"bd2": "images/bd2.webp",
+"ef1": "images/ef1.webp",
+"ef2": "images/ef2.webp",
+"ef3": "images/ef3.webp",
+"dd1": "images/dd1.webp",
+"dd2": "images/dd2.webp",
+"dd3": "images/dd3.webp",
+"dd4": "images/dd4.webp",
+"dd5": "images/dd5.webp",
+"dd6": "images/dd6.webp",
+"lv1": "images/lv1.webp",
+"lv2": "images/lv2.webp",
+"lv3": "images/lv3.webp",
+"lc1": "images/lc1.webp",
+"lc2": "images/lc2.webp",
+"lc3": "images/lc3.webp",
+"lc4": "images/lc4.webp",
+"lc5": "images/lc5.webp",
+"lc6": "images/lc6.webp",
+"lc7": "images/lc7.webp",
+"da1": "images/da1.webp",
+"da2": "images/da2.webp",
+"da3": "images/da3.webp",
+"da4": "images/da4.webp",
+"da5": "images/da5.webp",
+"da6": "images/da6.webp",
+"lt1": "images/lt1.webp",
+"lt2": "images/lt2.webp",
+"lt3": "images/lt3.webp",
+"lt4": "images/lt4.webp",
+"lt5": "images/lt5.webp",
+"lt6": "images/lt6.webp",
+"nm1": "images/nm1.webp",
+"pf1": "images/pf1.webp",
+"nm2": "images/nm2.webp",
+"nm3": "images/nm3.webp",
+"nm4": "images/nm4.webp",
+"bt1": "images/bt1.webp",
+"bt6": "images/bt6.webp",
+"bt2v": "videos/bt2v.mp4",
+"bt3v": "videos/bt3v.mp4",
+"bt4v": "videos/bt4v.mp4",
+"bt5v": "videos/bt5v.mp4",
+"bt2p": "images/bt2p.webp",
+"bt3p": "images/bt3p.webp",
+"bt4p": "images/bt4p.webp",
+"bt5p": "images/bt5p.webp",
+"ke1": "images/ke1.webp",
+"ke2": "images/ke2.webp",
+"ke3": "images/ke3.webp",
+"ke4": "images/ke4.webp",
+"ke5": "images/ke5.webp",
+"ke6": "images/ke6.webp",
+"gc1": "images/gc1.webp",
+"gc2": "images/gc2.webp",
+"gc3": "images/gc3.webp",
+"gc4": "images/gc4.webp",
+"gc5": "images/gc5.webp",
+"fr1": "images/fr1.webp",
+"pa1": "images/pa1.webp",
+"st1": "images/st1.webp",
+"st2": "images/st2.webp",
+"st3": "images/st3.webp",
+"st4": "images/st4.webp",
+"st5": "images/st5.webp",
+"st6": "images/st6.webp",
+"cp1": "images/cp1.webp",
+"cp2": "images/cp2.webp",
+"cp3": "images/cp3.webp",
+"cp4": "images/cp4.webp",
+"cp5": "images/cp5.webp",
+"cp6": "images/cp6.webp",
+"rl1": "images/rl1.webp",
+"pl1": "images/pl1.webp",
+"pl2": "images/pl2.webp",
+"pl3": "images/pl3.webp",
+"pl4": "images/pl4.webp",
+"pl5": "images/pl5.webp",
+"pb1": "images/pb1.webp",
+"pb2": "images/pb2.webp",
+"pb3": "images/pb3.webp",
+"pb4": "images/pb4.webp",
+"pb5": "images/pb5.webp",
+"pg1": "images/pg1.webp",
+"pg2": "images/pg2.webp",
+"pg3": "images/pg3.webp",
+"pg4": "images/pg4.webp",
+"pg5": "images/pg5.webp",
+"pc3": "images/pc3.webp",
+"pc4": "images/pc4.webp",
+"pc5": "images/pc5.webp",
+"pc6": "images/pc6.webp",
+"fa01": "images/fa01.webp",
+"fa02": "images/fa02.webp",
+"fa03": "images/fa03.webp",
+"fa04": "images/fa04.webp",
+"fa05": "images/fa05.webp",
+"fa06": "images/fa06.webp",
+"fa07": "images/fa07.webp",
+"fa08": "images/fa08.webp",
+"fa09": "images/fa09.webp",
+"fa10": "images/fa10.webp",
+"fa11": "images/fa11.webp",
+"fa12": "images/fa12.webp",
+"fa13": "images/fa13.webp",
+"fa14": "images/fa14.webp",
+"fa15": "images/fa15.webp",
+"fa16": "images/fa16.webp",
+"fa17": "images/fa17.webp",
+"fa18": "images/fa18.webp",
+"fa19": "images/fa19.webp",
+"fa20": "images/fa20.webp",
+"fa21": "images/fa21.webp",
+"fa22": "images/fa22.webp",
+"fa23": "images/fa23.webp",
+"fa24": "images/fa24.webp",
+"fa25": "images/fa25.webp",
+"fa26": "images/fa26.webp",
+"fa27": "images/fa27.webp",
+"fa28": "images/fa28.webp",
+"fa29": "images/fa29.webp",
+"fa30": "images/fa30.webp",
+"fa31": "images/fa31.webp",
+"fa32": "images/fa32.webp",
+"bs01": "images/bs01.webp",
+"bs02": "images/bs02.webp",
+"bs03": "images/bs03.webp",
+"bs04": "images/bs04.webp",
+"bs05": "images/bs05.webp",
+"bs06": "images/bs06.webp",
+"bs07": "images/bs07.webp",
+"bs08": "images/bs08.webp",
+"bs09": "images/bs09.webp",
+"bs10": "images/bs10.webp",
+"bs11": "images/bs11.webp",
+"bs12": "images/bs12.webp",
+"bs13": "images/bs13.webp",
+"bs14": "images/bs14.webp",
+"bs15": "images/bs15.webp",
+"bs16": "images/bs16.webp",
+"bs17": "images/bs17.webp",
+"bs18": "images/bs18.webp",
+"bs19": "images/bs19.webp",
+"bs20": "images/bs20.webp",
+"bs21": "images/bs21.webp",
+"bs22": "images/bs22.webp",
+"bs23": "images/bs23.webp",
+"bs24": "images/bs24.webp",
+"bs25": "images/bs25.webp",
+"bs26": "images/bs26.webp",
+"bs27": "images/bs27.webp",
+"bs28": "images/bs28.webp",
+"bs29": "images/bs29.webp",
+"bs30": "images/bs30.webp",
+"bs31": "images/bs31.webp"
+};
+</script>
+<script>
+/* ===== PROJETOS: edite aqui. r: "r45" (4:5) ou "r169" (16:9). Em OUTROS, use sub com um dos SUBS. ===== */
+const CATS = ["BRANDING","SOCIAL MÍDIA POSTS","LOGO","OUTROS"];
+const SUBS = ["Campanha Completa","Fotografia","Apresentação","Ilustração","Materiais Impressos","Card WhatsApp","Email Marketing"];
+const SUBS_BY = {"SOCIAL MÍDIA POSTS":["Marketing & Design","Advocacia","Saúde","Outros"],"OUTROS":SUBS};
+const D = "Descreva aqui o desafio, a ideia e o resultado do projeto.";
+const PROJECTS = [
+  /* ---- BRANDING (exemplos) ---- */
+  {t:"Junker Flavor Water", feat:2, cat:"BRANDING", r:"r169", img:"jk01", cover:true, pos:"50% 50%", bg:"#CFE0EF", real:true, year:"2023",
+   pages:["jk01","jk02","jk03","jk04","jk05","jk06","jk07","jk08","jk09","jk10","jk11","jk12","jk13"], services:["Identidade visual","Logotipo","Embalagem","Mockups"], items:["Logotipo e símbolo do beija-flor","Paleta de cores e tipografia","Latas nos sabores limão, laranja, uva e morango","Outdoor, stories e posts"], desc:"Com foco na excelência, a Junker oferece água saborizada em embalagem premium e elegante, pensada para o paladar sofisticado de restaurantes de alto padrão e para a conveniência de estabelecimentos que valorizam o requinte. O público são crianças, adultos e idosos, com uma experiência refrescante para todas as gerações. A marca é a escolha inteligente de quem busca uma opção saudável e sofisticada, num estilo de vida minimalista, focado em bem-estar e qualidade."},
+  {t:"Fetta Pizza", feat:1, cat:"BRANDING", r:"r169", img:"fz01", cover:true, pos:"50% 50%", bg:"#9E352A", real:true, year:"2025",
+   pages:["fz01","fz02","fz03","fz04","fz05","fz06","fz07","fz08","fz09","fz10","fz11","fz12","fz13"], services:["Identidade visual","Logotipo","Embalagens","Mockups"], items:["Logotipo e monograma tt","Paleta de cores","Sacola, prato, caixa e avental","Cardápio e cartão de visita","Cartaz urbano e Instagram"], desc:"A Fetta Pizza leva a experiência completa de uma pizzaria para dentro da casa do cliente, unindo artesanato, sabor e sofisticação. Cada evento tem pizzas feitas ao vivo, ingredientes selecionados e um serviço que combina tradição italiana e conforto moderno. A marca é para quem valoriza experiências gastronômicas exclusivas e celebra com estilo, calor humano e autenticidade."},
+  {t:"Bob Cria", feat:4, cat:"BRANDING", r:"r169", img:"bob01", cover:true, pos:"50% 50%", bg:"#4175E2", real:true, year:"2025",
+   pages:["bob01","bob02","bob03","bob05","bob06","bob08","bob09","bob10","bob11","bob12","bob13"], services:["Identidade visual","Logotipo","Mascote","Mockups"], items:["Mascote Bob","Referências e personalidade da marca","Paleta de cores e tipografia","Expressões do Bob","Adesivos, sacola, cartazes, padrão e posts"], desc:"A Bob Cria é um estúdio criativo especializado em design gráfico e web, com foco na criação de identidades visuais marcantes, sites acessíveis e conteúdo visual para redes sociais. Com um estilo retrô e criativo, a marca mistura nostalgia e inovação para entregar soluções visuais únicas, que comunicam com clareza e personalidade. Cada projeto é pensado para valorizar pequenas marcas e transformar ideias em experiências visuais cativantes."},
+  {t:"Beatriz Fontoura Studio", feat:3, cat:"BRANDING", r:"r169", img:"bfpos", cover:true, pos:"50% 50%", bg:"#1C1C1C", real:true, year:"2025",
+   pages:["bfpos","bftote","bflogo","bfvar","bfcon","bfcor","bffont","bfcard","bfsign","bfout","bfdoor","bfcal"], services:["Identidade visual","Logotipo","Papelaria","Mockups"], items:["Logotipo e versões","Conceito do símbolo","Paleta de cores e tipografia","Cartão de visita, placa, outdoor, cartaz, calendário e tag de porta"], desc:"Com foco em sofisticação e cuidado estético, o Studio Beatriz Fontoura oferece design de sobrancelhas com precisão, delicadeza e exclusividade. O público são mulheres e homens que valorizam elegância, autoestima e refinamento em cada detalhe. A marca promete mais que um serviço: uma experiência de transformação e confiança, para quem busca sofisticação, arte e cuidado em sua melhor versão."},
+      /* ---- SOCIAL MÍDIA POSTS (exemplos) ---- */
+  {t:"Elohim · Carrossel de Posicionamento", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"el1", cover:true, pos:"50% 50%", bg:"#2E54F2", real:true, year:"",
+   pages:["el1","el2","el3","el4","el5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram da Agência Elohim sobre posicionamento de marca: por que falar com todo mundo, parecer igual e criar conteúdo sem percepção deixa a marca genérica."},
+  {t:"Elohim · 4 Estéticas de Repertório", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"es1", cover:true, pos:"50% 50%", bg:"#0B4BDB", real:true, year:"",
+   pages:["es1","es2","es3","es4","es5","es6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim com 4 estéticas para ampliar o repertório visual: Neo Y2K, iOS Core, Crosswords e Pixel Lace."},
+  {t:"Elohim · Dois Caminhos para a Marca", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"ec1", cover:true, pos:"50% 50%", bg:"#8A6A55", real:true, year:"",
+   pages:["ec1","ec2","ec3","ec4","ec5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram da Agência Elohim sobre escolhas simples que levam a marca a dois caminhos diferentes: seguir toda trend ou escolher as que combinam, listar tudo ou mostrar situações concretas, repetir dicas ou ensinar com a experiência da marca."},
+  {t:"Elohim · Direção para Postar", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"ef1", cover:true, pos:"50% 50%", bg:"#0B4BFF", real:true, year:"",
+   pages:["ef1","ef2","ef3"], services:["Carrossel","Design","Instagram"], items:["3 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 3 lâminas para o Instagram da Agência Elohim: quem diz não ter nada para postar costuma ter a galeria cheia. O que falta é direção para saber o que fazer com tudo isso."},
+  {t:"Elohim · Lancôme no TikTok Shop", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"lt1", cover:true, pos:"50% 50%", bg:"#0B4BFF", real:true, year:"",
+   pages:["lt1","lt2","lt3","lt4","lt5","lt6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim sobre a chegada da Lancôme ao TikTok Shop: estratégia de vendas ou banalização do luxo? Mostra por que uma marca premium precisa cuidar do posicionamento, mesmo quando muda de canal."},
+  {t:"Elohim · 4 Trends para Black Friday", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"bt1", cover:true, pos:"50% 50%", bg:"#0B4BFF", real:true, year:"",
+   pages:["bt1","bt2v","bt3v","bt4v","bt5v","bt6"], services:["Carrossel","Design","Animação"], items:["6 lâminas, 4 delas animadas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim com 4 trends para usar na estratégia de Black Friday: Zoom in, Acende a luz, A resposta pra tudo é… e Isso é um sinal…. As 4 lâminas das trends têm o vídeo da referência animado."},
+  {t:"Elohim · 5 Referências para Criatividade", feat:6, cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"ke1", cover:true, pos:"50% 50%", bg:"#0B4BDB", real:true, year:"",
+   pages:["ke1","ke2","ke3","ke4","ke5","ke6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim no Dia da Criatividade, com 5 referências para alimentar a criatividade e pensar fora da caixa: o documentário Helvetica, o livro A Vaca Roxa, os sites Eye on Design e Designer Daily e o podcast Braincast."},
+  {t:"Elohim · Stories Ainda Valem Alguma Coisa", feat:5, cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"st1", cover:true, pos:"50% 50%", bg:"#E4E4E4", real:true, year:"",
+   pages:["st1","st2","st3","st4","st5","st6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim sobre o uso dos stories: por que postar como em 2020 não traz resultado, como dar um motivo para continuar assistindo, trocar a enquete vazia por conversa real e usar os stories para se aproximar do público."},
+  {t:"Elohim · Coisas que Parecem Certas", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"cp1", cover:true, pos:"50% 50%", bg:"#2F2F2F", real:true, year:"",
+   pages:["cp1","cp2","cp3","cp4","cp5","cp6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim que desmonta quatro ideias que parecem certas em social media, mas não são: postar todos os dias, copiar toda trend, medir tudo por curtidas e seguir o concorrente. Fecha perguntando se a marca publica por hábito ou com intenção."},
+  {t:"Elohim · Capa de Reels", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"rl1", cover:true, pos:"50% 50%", bg:"#EDE3D3", real:true, year:"",
+   pages:["rl1"], services:["Capa de Reels","Design","Instagram"], items:["1 capa","Formato vertical 9:16","Para o Instagram da Agência Elohim"], desc:"Capa vertical (9:16) para um Reels da Agência Elohim, com colagem de recortes em estilo gráfico e a pergunta “Precisa levar sua marca mais longe?”."},
+  {t:"Elohim · Planejamento de Comunicação 2027", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"pl1", cover:true, pos:"50% 50%", bg:"#0B4BDB", real:true, year:"",
+   pages:["pl1","pl2","pl3","pl4","pl5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram da Agência Elohim sobre o que definir antes de planejar a comunicação de 2027: prioridades do negócio, posicionamento e campanhas importantes, com chamada final para o link da bio."},
+  {t:"Elohim · Processos que Evitam Retrabalho", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"pb1", cover:true, pos:"50% 50%", bg:"#3A2E24", real:true, year:"",
+   pages:["pb1","pb2","pb3","pb4","pb5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram da Agência Elohim mostrando etapas que parecem perda de tempo, mas evitam muitos problemas: briefing antes de começar, revisão do conteúdo antes de publicar e análise dos resultados do mês."},
+  {t:"Elohim · Projeto 2027: Marca em Forma", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"pg1", cover:true, pos:"50% 50%", bg:"#19D48A", real:true, year:"",
+   pages:["pg1","pg2","pg3","pg4","pg5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram da Agência Elohim que compara o planejamento de 2027 a um treino: definir metas, revisar os resultados de 2026, assumir compromisso com orçamento e campanhas, e contar com uma equipe para manter tudo em movimento."},
+  {t:"Elohim · Coca-Cola e o Natal", feat:7, cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"pc1", cover:true, pos:"50% 50%", bg:"#C80000", real:true, year:"",
+   pages:["pc1","pc2","pc3","pc4","pc5","pc6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Para o Instagram da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram da Agência Elohim sobre como a Coca-Cola ajudou a construir o imaginário natalino, da ilustração do Papai Noel em 1931 aos caminhões iluminados, e o que isso ensina sobre consistência e associações de marca."},
+  {t:"Dr. Daniel Oliveira · União Estável", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"dn1", cover:true, pos:"50% 50%", bg:"#0A2447", real:true, year:"",
+   pages:["dn1","dn2","dn3","dn4","dn5","dn6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Serviço da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram do advogado Dr. Daniel Oliveira, serviço da Agência Elohim. O tema é a união estável: o que a caracteriza, como se prova e o que acontece com os bens."},
+  {t:"Dr. Daniel Oliveira · Checklist do Divórcio", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"dv1", cover:true, pos:"50% 50%", bg:"#0A2447", real:true, year:"",
+   pages:["dv1","dv2","dv3","dv4","dv5","dv6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Serviço da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim. Um checklist de documentos para organizar antes do divórcio: pessoais e do casamento, filhos, imóveis e veículos."},
+  {t:"Dr. Daniel Oliveira · Descomplicando o Divórcio", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"dd1", cover:true, pos:"50% 50%", bg:"#0A2447", real:true, year:"",
+   pages:["dd1","dd2","dd3","dd4","dd5","dd6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Serviço da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim, divulgando o curso Descomplicando o Divórcio: o que o curso explica, para quem é e o convite para conhecer pelo link da bio."},
+  {t:"Dr. Daniel Oliveira · Análise de Casos Familiares", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"da1", cover:true, pos:"50% 50%", bg:"#0A2447", real:true, year:"",
+   pages:["da1","da2","da3","da4","da5","da6"], services:["Carrossel","Design","Instagram"], items:["6 lâminas","Serviço da Agência Elohim"], desc:"Carrossel de 6 lâminas para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim, sobre como é feita a análise antes de orientar alguém em uma questão familiar: entender a história, os documentos, as prioridades e os caminhos possíveis."},
+  {t:"Dr. Daniel Oliveira · Guarda Compartilhada", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"gc1", cover:true, pos:"50% 50%", bg:"#0A2447", real:true, year:"",
+   pages:["gc1","gc2","gc3","gc4","gc5"], services:["Carrossel","Design","Instagram"], items:["5 lâminas","Serviço da Agência Elohim"], desc:"Carrossel de 5 lâminas para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim, esclarecendo mitos sobre a guarda compartilhada: o foco nas necessidades dos filhos, o que fazer diante de divergências e quando buscar orientação jurídica."},
+  {t:"Dr. Daniel Oliveira · Conflitos Familiares", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"fr1", cover:true, pos:"50% 50%", bg:"#DDE3EA", real:true, year:"",
+   pages:["fr1"], services:["Post","Design","Instagram"], items:["1 post","Serviço da Agência Elohim"], desc:"Post de frase para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim: “Conflitos familiares precisam de solução, não de mais conflito.”"},
+  {t:"Dr. Daniel Oliveira · Pensão Alimentícia", cat:"SOCIAL MÍDIA POSTS", sub:"Advocacia", r:"r45", img:"pa1", cover:true, pos:"50% 50%", bg:"#3A2F2A", real:true, year:"",
+   pages:["pa1"], services:["Post","Design","Instagram"], items:["1 post","Serviço da Agência Elohim"], desc:"Post para o Instagram do Dr. Daniel Oliveira, serviço da Agência Elohim, que puxa a dúvida sobre pensão alimentícia e leva o público para a legenda."},
+  {t:"SulAmérica · Votação Prêmio Líderes", cat:"SOCIAL MÍDIA POSTS", sub:"Saúde", r:"r45", img:"lv1", cover:true, pos:"50% 50%", bg:"#C4000F", real:true, year:"2026",
+   pages:["lv1","lv2","lv3"], services:["Post","Card WhatsApp","Design"], items:["1 post estático","2 cards para WhatsApp (externo e interno)"], desc:"Post para o Instagram e dois cards para WhatsApp (um externo e um interno) chamando para a votação popular da Paraná Clínicas, empresa SulAmérica, no Prêmio Líderes Regionais 2026, do LIDE Paraná."},
+  {t:"Paraná Clínicas · Gestar Bem", cat:"SOCIAL MÍDIA POSTS", sub:"Saúde", r:"r45", img:"pc1", cover:true, pos:"50% 50%", bg:"#D3001C", real:true, year:"",
+   pages:["pc1","pc2"], services:["Posts","Design","Instagram"], items:["2 posts","Programa Gestar Bem · Paraná Clínicas"], desc:"Dois posts para o Programa Gestar Bem, da Paraná Clínicas, sobre a importância de esperar as 39 semanas de gestação."},
+  {t:"Los Chapos E-Sports · Posts", cat:"SOCIAL MÍDIA POSTS", sub:"Outros", r:"r11", img:"lc1", cover:true, pos:"50% 50%", bg:"#006847", real:true, year:"",
+   pages:["lc1","lc2","lc3","lc4","lc5","lc6","lc7"], services:["Posts","Design","EA Sports FC 24"], items:["7 posts","Match day, agenda, resultados e Libertadores"], desc:"Posts para o time de e-sports Los Chapos (EA Sports FC 24): match day, agenda da semana, resultados e os jogos da Libertadores."},
+  {t:"Prime Boutique de Frutas · Post", cat:"SOCIAL MÍDIA POSTS", sub:"Outros", r:"r45", img:"pm1", cover:true, pos:"50% 50%", bg:"#1F5A2E", real:true, year:"",
+   pages:["pm1"], services:["Post","Design","Instagram"], items:["1 post","Prime Boutique de Frutas"], desc:"Post para a Prime Boutique de Frutas: “Da terra para a sua mesa”, sobre alimentos orgânicos, colhidos à mão e selecionados com cuidado."},
+  {t:"Espaço em Branco · Carrossel", cat:"SOCIAL MÍDIA POSTS", sub:"Marketing & Design", r:"r45", img:"eb1", cover:true, pos:"50% 50%", bg:"#F2F1EE", real:true, year:"2026",
+   pages:["eb1","eb2","eb3","eb4","eb5","eb6"], services:["Carrossel","Design","Trabalho de faculdade"], items:["6 lâminas","UniLaSalle"], desc:"Carrossel de 6 lâminas feito na faculdade (UniLaSalle) sobre o espaço em branco: como o respiro dá ritmo, hierarquia e clareza ao layout. As lâminas se conectam em um só plano contínuo."},
+  /* ---- LOGO (reais) ---- */
+  {t:"Mara e Serginho", cat:"LOGO", r:"r45", img:"logo01", bg:"#111111", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Monograma MeS para Mara e Serginho, em versão branca para fundos coloridos."},
+  {t:"Galucho's Burger", cat:"LOGO", r:"r45", img:"logo02", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo da hamburgueria Galucho's Burger, com ilustração da cegonha como símbolo."},
+  {t:"Junker Flavor Water", cat:"LOGO", r:"r45", img:"logo03", bg:"#FFFFFF", real:true, year:"2023",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo da Junker, marca de água saborizada, com o beija-flor como símbolo."},
+  {t:"Bazar Styllos", cat:"LOGO", r:"r169", img:"logo04", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo em lettering pincelado para o Bazar Styllos."},
+  {t:"Los Chapos E-Sports", cat:"LOGO", r:"r45", img:"logo05", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Emblema para o time Los Chapos E-Sports."},
+  {t:"Migração e Emoção", cat:"LOGO", r:"r169", img:"logo06", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo para o projeto Migração e Emoção, de psicologia intercultural."},
+  {t:"Serginho Churrasco & Eventos", cat:"LOGO", r:"r169", img:"logo07", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo da Serginho Churrasco & Eventos."},
+  {t:"Mascote SD", cat:"LOGO", r:"r45", img:"logo08", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Mascote ilustrado com personalidade, em traço simples e cores chapadas."},
+  {t:"Thainá & Breno", cat:"LOGO", r:"r45", img:"logo09", bg:"#FFFFFF", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Monograma para o casamento de Thainá & Breno."},
+  {t:"Fetta Pizza", cat:"LOGO", r:"r169", img:"logo10", bg:"#111111", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo da Fetta Pizza, em versão clara para fundos escuros."},
+  {t:"Beatriz Fontoura Studio", cat:"LOGO", r:"r169", img:"logo11", bg:"#111111", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo do Beatriz Fontoura Studio, com símbolo de brilhos."},
+  {t:"Churrasco com Serginho", cat:"LOGO", r:"r169", img:"logo12", bg:"#111111", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo com ilustração do personagem para o Curso de Churrasco com Serginho."},
+  {t:"Bob Cria", cat:"LOGO", r:"r45", img:"logo13", bg:"#111111", real:true, year:"",
+   services:["Logotipo"], items:["Logotipo principal"], desc:"Logotipo em contorno para a marca Bob Cria."},
+  /* ---- OUTROS ---- */
+  {t:"Fetta Pizza · Apresentação", cat:"OUTROS", sub:"Apresentação", r:"r169", img:"fa01", cover:true, pos:"50% 50%", bg:"#111111", real:true, year:"2025",
+   pages:["fa01","fa02","fa03","fa04","fa05","fa06","fa07","fa08","fa09","fa10","fa11","fa12","fa13","fa14","fa15","fa16","fa17","fa18","fa19","fa20","fa21","fa22","fa23","fa24","fa25","fa26","fa27","fa28","fa29","fa30","fa31","fa32"], services:["Diagramação","Identidade visual"], items:["Apresentação com 32 páginas","Objetivos, público-alvo, arquétipo e DNA gráfico","Aplicações da marca"], desc:"Apresentação do projeto de identidade visual da Fetta Pizza, a pizzaria que leva a experiência completa para dentro da casa do cliente. Reúne objetivos, público-alvo, pontos de contato, personalidade e arquétipo da marca (O Criador), conceito do logo, tipografia, paleta de cores e as aplicações."},
+  {t:"Studio Beatriz Fontoura · Apresentação", cat:"OUTROS", sub:"Apresentação", r:"r169", img:"bs01", cover:true, pos:"50% 50%", bg:"#111111", real:true, year:"2025",
+   pages:["bs01","bs02","bs03","bs04","bs05","bs06","bs07","bs08","bs09","bs10","bs11","bs12","bs13","bs14","bs15","bs16","bs17","bs18","bs19","bs20","bs21","bs22","bs23","bs24","bs25","bs26","bs27","bs28","bs29","bs30","bs31"], services:["Diagramação","Identidade visual"], items:["Apresentação com 31 páginas","Objetivos, público-alvo, arquétipo e DNA gráfico","Aplicações da marca"], desc:"Apresentação do projeto de identidade visual do Studio Beatriz Fontoura, estúdio de design de sobrancelhas com “um toque de magia”. Reúne objetivos, público-alvo, pontos de contato, personalidade e arquétipo da marca (O Mago), conceito do símbolo, tipografia, paleta de cores e as aplicações."},
+  {t:"Manual das Unidades Próprias Paraná Clínicas", cat:"OUTROS", sub:"Apresentação", r:"r45", img:"man01", cover:true, bg:"#E51E35", real:true, year:"",
+   pages:["man01", "man02", "man03", "man04", "man05", "man06", "man07", "man08", "man09", "man10", "man11", "man12", "man13", "man14", "man15", "man16", "man17", "man18"], services:["Diagramação"], items:["Manual com 18 páginas","Unidades, especialidades e canais de atendimento"], desc:"Manual de apresentação das unidades próprias da Paraná Clínicas, com endereços, horários, especialidades e canais de atendimento."},
+  {t:"Toast Menu · Casamento Rangal", cat:"OUTROS", sub:"Materiais Impressos", r:"r45", img:"cas1", cover:true, bg:"#EAE2D5", real:true, year:"",
+   pages:["cas1","cas2"], services:["Cardápio","Frente e verso"], items:["Cardápio de drinks do casamento","Frente e verso em A4"], desc:"Cardápio de drinks do casamento Rangal, criado para o Toast Masters, com os drinks dos noivos e os clássicos do bar."},
+  {t:"Cardápio Toast Masters", cat:"OUTROS", sub:"Materiais Impressos", r:"r45", img:"toa1", cover:true, bg:"#EBE4D4", real:true, year:"",
+   pages:["toa1","toa2"], services:["Cardápio","Frente e verso"], items:["Cardápio de drinks 15 x 20 cm","Frente e verso"], desc:"Cardápio de drinks do bar Toast Masters (@bardatoast), em formato 15 x 20 cm, frente e verso."},
+  {t:"Ilustração Serginho Churrasco", cat:"OUTROS", sub:"Ilustração", r:"r45", img:"ilus", full:true, bg:"#AD2736", real:true, year:"",
+   services:["Ilustração"], items:["Ilustração do personagem da marca"], desc:"Ilustração em traço e cores chapadas do personagem da marca Serginho Churrasco."},
+  {t:"Mascote SD", cat:"OUTROS", sub:"Ilustração", r:"r45", img:"logo08", bg:"#FFFFFF", real:true, year:"",
+   services:["Ilustração","Mascote"], items:["Mascote ilustrado em formato de TV"], desc:"Mascote ilustrado com personalidade, em traço simples e cores chapadas."},
+  {t:"Cartão de Visita Fetta Pizza", cat:"OUTROS", sub:"Materiais Impressos", r:"r169", img:"fet1", full:true, bg:"#263A17", real:true, year:"",
+   pages:["fet1","fet2"], services:["Cartão de visita","Frente e verso"], items:["Frente com a marca","Verso com os contatos"], desc:"Cartão de visita da Fetta Pizza, com a marca na frente e os contatos no verso, sobre a ilustração de uma fatia de pizza."},
+  {t:"Sou Pura Energia", cat:"OUTROS", sub:"Fotografia", r:"r45", img:"bal1", cover:true, pos:"50% 38%", bg:"#EDEDED", real:true, year:"",
+   pages:["bal1","bal2","bal3","bal4","bal5"], services:["Fotografia","Direção"], items:["Ensaio com 5 fotos","Conceito e direção das poses"], desc:"Ensaio de ballet para o conceito \"Sou pura energia\". A leveza que esconde a força, o corpo como expressão e as cores quentes do figurino mostram a energia crescendo, da apresentação à concentração antes do salto."},
+            {t:"Bazar Styllos × OMO · Campanha", feat:8, cat:"OUTROS", sub:["Campanha Completa","Materiais Impressos"], r:"r45", img:"dooh", cover:true, pos:"50% 18%", bg:"#DADDE2", real:true, year:"",
+   pages:["dooh","doohap","kvap","kv","oohap","ooh","igap","ig","pdvap","pdv1","pdv2"], services:["Design","Direção","Fotografia","Todas as etapas"], items:["KV (revista)","OOH (outdoor)","DOOH (painel em shopping)","Post de Instagram","PDV (etiquetas)"], desc:"Campanha Bazar Styllos × OMO Lavagem Perfeita: “Carregue a memória. Mova a cultura.”. O garimpo do bazar e o cuidado com cada peça viram KV, OOH (mídia exterior, como outdoor), DOOH (mídia exterior digital, em telas e painéis), Instagram e PDV. Na galeria, cada peça aplicada vem seguida da arte original."},
+  {t:"Bazar Styllos × OMO · Fotos da Campanha", cat:"OUTROS", sub:["Campanha Completa","Fotografia"], r:"r45", img:"cf1", cover:true, pos:"50% 30%", bg:"#EDEDED", real:true, year:"",
+   pages:["cf1","cf2","cf3","cf4","cf5","cf6","cf7","cf8","cf9"], services:["Direção","Todas as etapas"], items:["9 fotos da campanha","Looks: bermuda jeans, polo listrada e camisa azul"], desc:"Ensaio em estúdio, feito por mim, que deu origem às peças da campanha Bazar Styllos × OMO: modelos com roupas de garimpo, poses com skate e a camisa azul que vira três histórias. Na galeria, as 9 fotos."},
+  {t:"Paraná Clínicas · Confraternização", cat:"OUTROS", sub:"Card WhatsApp", r:"r45", img:"cf1x", cover:true, pos:"50% 50%", bg:"#8E0B0B", real:true, year:"2026",
+   pages:["cf1x","cf2x","cf3x","cf4x","cf5x"], services:["Design","Convite","Evento"], items:["5 cards","Confraternização no Bar Nacional"], desc:"Série de 5 cards para WhatsApp da confraternização de fim de ano da Paraná Clínicas com parceiros, no Bar Nacional: save the date, convite oficial, “é amanhã”, “é hoje” e agradecimento."},
+  {t:"Paraná Clínicas · Paraná Friday e Novembro Premiado", cat:"OUTROS", sub:"Card WhatsApp", r:"r45", img:"pf1", cover:true, pos:"50% 50%", bg:"#A80B18", real:true, year:"2026",
+   pages:["pf1","nm1","nm2","nm3","nm4"], services:["Design","Campanha de incentivo"], items:["5 cards","Paraná Friday e Novembro Premiado"], desc:"Cards para WhatsApp das campanhas de incentivo da Paraná Clínicas para corretores: Paraná Friday, o anúncio do Novembro Premiado, os destaques da semana e os cards de parabéns para o 1º e o 2º lugar."},
+  {t:"Budel × Paraná Clínicas · Boas-vindas", cat:"OUTROS", sub:["Card WhatsApp","Email Marketing"], r:"r45", img:"bd1", cover:true, pos:"50% 50%", bg:"#C8001B", real:true, year:"2026",
+   pages:["bd1","bd2"], services:["Design","SulAmérica"], items:["Card para WhatsApp","E-mail marketing"], desc:"Boas-vindas aos colaboradores da Budel, novos beneficiários da Paraná Clínicas e da SulAmérica: card para WhatsApp e e-mail marketing com os dois aplicativos oficiais do plano e o passo a passo para começar a usar."},
+  {t:"Crocs · Ensaio Publicitário", cat:"OUTROS", sub:"Fotografia", r:"r45", img:"cr1", cover:true, pos:"50% 38%", bg:"#F2F0F2", real:true, year:"2026",
+   pages:["cr1","cr2","cr3"], services:["Planejamento","Direção","Iluminação"], items:["Produção em estúdio","Composição e enquadramento","Personalização com charms"], desc:"Trabalho de faculdade: planejar e executar uma produção fotográfica publicitária em estúdio, com tema livre e para uma marca escolhida, mostrando domínio de composição, enquadramento e iluminação. A marca escolhida foi a Crocs."},
+  {t:"Omo · Fotos de Produto", cat:"OUTROS", sub:["Fotografia","Campanha Completa"], r:"r45", img:"omo1", cover:true, pos:"50% 50%", bg:"#F1F1F1", real:true, year:"",
+   pages:["omo1","omo2"], services:["Fotografia de produto"], items:["Lava-roupas líquido","Lava-roupas em pó"], desc:"Fotos de produto da OMO feitas para a campanha Bazar Styllos × OMO."},
+];
+
+/* ===== util ===== */
+const $ = (s,r=document)=>r.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* títulos em movimento: separa as letras (a onda da capa roda sempre; os outros entram ao aparecer na tela) */
+function splitLetters(el){
+  let i=0;
+  (function walk(n){
+    [...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const frag=document.createDocumentFragment();
+        [...c.textContent].forEach(ch=>{
+          if(ch===' '||ch==='\n'){frag.appendChild(document.createTextNode(' '));return;}
+          const s=document.createElement('span'); s.className='ch'; s.style.setProperty('--i',i++); s.textContent=ch; frag.appendChild(s);
+        });
+        c.replaceWith(frag);
+      }else if(c.nodeType===1 && !c.matches('small,.strip')) walk(c);
+    });
+  })(el);
+}
+document.querySelectorAll('.kin').forEach(el=>{
+  if(!el.hasAttribute('aria-label')){
+    const clone=el.cloneNode(true); clone.querySelectorAll('small').forEach(s=>s.remove());
+    el.setAttribute('aria-label',clone.textContent.replace(/\s+/g,' ').trim());
+  }
+  splitLetters(el);
+});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.5});
+  document.querySelectorAll('.kin:not(.wave)').forEach(el=>io.observe(el));
+}
+
+/* faixas em looping + deslocamento das palavras grandes. Tudo reage à rolagem. */
+const bandWords = ["Brand identities","Social media posts","Logos","Illustrations"];
+const bands = [...document.querySelectorAll('.band .track')].map((el,i)=>{
+  el.innerHTML = Array.from({length:8}).flatMap(()=>bandWords.map(w=>`<span>${w}</span><span class="dot">•</span>`)).join('');
+  return {el,dir:i===0?1:-1,x:0,v:0};
+});
+const drifts = [...document.querySelectorAll('.drift')];
+let lastY = scrollY;
+function frame(){
+  const y=scrollY, d=Math.max(-70,Math.min(70,y-lastY)); lastY=y;
+  bands.forEach(b=>{
+    const half=b.el.scrollWidth/2||1;
+    b.v += (b.dir*(0.8+d*0.6)-b.v)*0.08;
+    b.x += b.v;
+    while(b.x<=-half) b.x+=half;
+    while(b.x>0) b.x-=half;
+    b.el.style.transform='translate3d('+b.x.toFixed(1)+'px,0,0)';
+  });
+  drifts.forEach(el=>{
+    const r=el.parentElement.getBoundingClientRect();
+    if(r.bottom<-200||r.top>innerHeight+200) return;
+    el.style.translate=((r.top+r.height/2-innerHeight/2)*(+el.dataset.drift)).toFixed(1)+'px 0';
+  });
+  requestAnimationFrame(frame);
+}
+if(!reduce) requestAnimationFrame(frame);
+else bands.forEach(b=>{b.el.style.transform='translate3d(0,0,0)';});
+
+/* objetos arrastáveis */
+document.querySelectorAll('.sticker').forEach(el=>{
+  let sx=0,sy=0,ox=0,oy=0,down=false;
+  el.addEventListener('pointerdown',e=>{
+    down=true; el.setPointerCapture(e.pointerId); el.classList.add('grab');
+    sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop;
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!down) return;
+    const p=el.offsetParent||el.parentElement;
+    const x=Math.max(0,Math.min(p.clientWidth-el.offsetWidth,ox+e.clientX-sx));
+    const y=Math.max(0,Math.min(p.clientHeight-el.offsetHeight,oy+e.clientY-sy));
+    el.style.left=x+'px'; el.style.top=y+'px'; el.style.right='auto'; el.style.bottom='auto';
+  });
+  const end=()=>{down=false; el.classList.remove('grab');};
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+});
+
+/* brilhos seguindo o mouse na capa */
+if(!reduce){
+  const hero=$('#hero'); let last=0; const colors=['#7B2CFF','#18181D','#7B2CFF','#FF6A13'];
+  hero.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    const now=performance.now(); if(now-last<80) return; last=now;
+    const s=document.createElement('div'); s.className='spark';
+    s.style.left=(e.clientX-7)+'px'; s.style.top=(e.clientY-7)+'px';
+    s.innerHTML='<svg viewBox="0 0 100 100"><use href="#sparkle" fill="'+colors[Math.floor(Math.random()*colors.length)]+'"/></svg>';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),800);
+  });
+}
+
+$('#fotoPerfil').src = IMGS.foto;
+
+/* projetos: grade de stickers, filtro por categoria e sub-filtro de OUTROS */
+const grid=$('#grid'), chips=$('#chips'), subchips=$('#subchips'), dlg=$('#dlg'), empty=$('#empty');
+const subsOf=p=>Array.isArray(p.sub)?p.sub:(p.sub?[p.sub]:[]);
+let curCat='TODOS', curSub='';
+/* em TODOS os projetos aparecem em ordem aleatória (muda a cada visita e a cada clique em TODOS) */
+function orderCards(){
+  const a=[...grid.children];
+  if(curCat==='TODOS'){
+    const f=a.filter(c=>+c.dataset.f).sort((x,y)=>x.dataset.f-y.dataset.f), r=a.filter(c=>!+c.dataset.f);
+    for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; }
+    a.splice(0,a.length,...f,...r);
+  }
+  else a.sort((x,y)=>x.dataset.i-y.dataset.i);
+  a.forEach(c=>grid.appendChild(c));
+}
+const artHtml=p=>p.img
+  ? `<span class="art img ${p.r}${p.full?' full':''}${p.cover?' cover':''}" style="--bg:${p.bg||'#fff'};--pos:${p.pos||'50% 40%'}"><img src="${IMGS[p.img]}" alt="${esc(p.t)}" loading="lazy" decoding="async">${p.pages?`<span class="pgs">${p.pages.length} pág.</span>`:''}</span>`
+  : `<span class="art ${p.r} ${p.art}"><em>${esc(p.label||'')}</em></span>`;
+const mediaHtml=(k,alt)=>{const s=IMGS[k];return /\.mp4$/.test(s)?`<video src="${s}" poster="${IMGS[k.replace('v','p')]||''}" autoplay muted loop playsinline preload="auto" aria-label="${esc(alt)}"></video>`:`<img src="${s}" alt="${esc(alt)}">`};
+const galHtml=p=>`<span class="art img gal ${p.r}" style="--bg:#18181D" data-g="0"><span class="gs">${mediaHtml(p.pages[0],p.t+', página 1')}</span><button type="button" class="gnav prev" aria-label="Página anterior">&#8249;</button><button type="button" class="gnav next" aria-label="Próxima página">&#8250;</button><span class="gcount">1 / ${p.pages.length}</span></span>`;
+let curP=null;
+function galGo(d){
+  const g=dlg.querySelector('.gal'); if(!g||!curP) return;
+  const n=curP.pages.length; let i=(+g.dataset.g+d+n)%n; g.dataset.g=i;
+  g.classList.remove('tall'); g.querySelector('.gs').innerHTML=mediaHtml(curP.pages[i],curP.t+', página '+(i+1));
+  g.querySelector('.gcount').textContent=(i+1)+' / '+n;
+}
+document.addEventListener('load',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.closest){const g=im.closest('.gal');if(g){g.classList.toggle('tall',im.naturalHeight>im.naturalWidth*1.8);const s=g.querySelector('.gs');if(s)s.scrollTop=0}}},true);
+grid.innerHTML = PROJECTS.map((p,i)=>`
+  <button type="button" class="proj ${p.r}" data-i="${i}" data-f="${p.feat||0}" data-cat="${esc(p.cat)}" data-sub="${esc(subsOf(p).join('|'))}">
+    <span class="badge">${esc(p.cat)}</span>
+    <span class="sk">
+      ${artHtml(p)}
+      <span class="meta">
+        <span class="ttl">${esc(p.t)}</span>
+        <span class="tags">${subsOf(p).map(s=>`<i class="sub">${esc(s)}</i>`).join('')}</span><span class="tags">${p.services.slice(0,3).map(s=>`<i>${esc(s)}</i>`).join('')}</span>
+      </span>
+    </span>
+  </button>`).join('');
+const chip=(label,val,on)=>`<button type="button" class="chip" aria-pressed="${on}" data-v="${esc(val)}">${esc(label)}</button>`;
+chips.innerHTML = [chip('TODOS','TODOS',true),...CATS.map(c=>chip(c,c,false))].join('');
+function renderSubs(){subchips.innerHTML=[chip('Todos','',true),...(SUBS_BY[curCat]||[]).map(s=>chip(s,s,false))].join('')}
+renderSubs();
+orderCards();
+const STEP=10; let lim=STEP; const moreBtn=document.getElementById('more');
+function apply(){
+  let n=0, shown=0;
+  grid.querySelectorAll('.proj').forEach(c=>{
+    const ok=(curCat==='TODOS'?c.dataset.cat!=='LOGO':c.dataset.cat===curCat)&&(!SUBS_BY[curCat]||!curSub||('|'+c.dataset.sub+'|').includes('|'+curSub+'|'));
+    if(ok) n++;
+    const vis=ok&&!(curCat==='TODOS'&&shown>=lim);
+    if(vis) shown++;
+    c.hidden=!vis;
+  });
+  const rest=curCat==='TODOS'?n-shown:0;
+  moreBtn.hidden=rest<=0; moreBtn.textContent='Ver mais ('+rest+')';
+  subchips.hidden = !SUBS_BY[curCat];
+  empty.hidden = n>0;
+}
+apply();
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  curCat=b.dataset.v; curSub=''; lim=STEP;
+  orderCards();
+  chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  renderSubs();
+  apply();
+});
+moreBtn.addEventListener('click',()=>{lim+=STEP;apply()});
+subchips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  curSub=b.dataset.v;
+  subchips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  apply();
+});
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.proj'); if(!c) return;
+  const p=PROJECTS[+c.dataset.i]; curP=p;
+  dlg.innerHTML = `<div class="dlg">
+    <button class="x" type="button" aria-label="Fechar">X</button>
+    ${p.pages?galHtml(p):artHtml(p)}
+    <div class="body"><div class="bl">
+      <span class="tag" style="color:var(--purple);font-weight:700">${esc(p.cat)}${subsOf(p).length?' // '+esc(subsOf(p).join(' / ')):''}${p.year?' // '+esc(p.year):''}</span>
+      <h3>${esc(p.t)}</h3>
+      ${p.real?'':'<span class="ex" style="justify-self:start;margin:0">projeto de exemplo</span>'}
+      <p style="margin:0">${esc(p.desc)}</p></div><div class="br">
+      <div><h4>Serviços</h4><div class="tags">${p.services.map(s=>`<i>${esc(s)}</i>`).join('')}</div></div>
+      <div><h4>Criações</h4><ul>${p.items.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+    </div></div></div>`;
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+});
+dlg.addEventListener('click',e=>{
+  const nb=e.target.closest('.gnav'); if(nb){ galGo(nb.classList.contains('next')?1:-1); return; }
+  if(e.target===dlg || e.target.closest('.x')) dlg.close();
+});
+dlg.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') galGo(1); else if(e.key==='ArrowLeft') galGo(-1); });
+
+/* copiar e-mail */
+document.querySelectorAll('[data-copy]').forEach(b=>{
+  b.addEventListener('click',async()=>{
+    const v=b.dataset.copy, old=b.textContent;
+    try{ await navigator.clipboard.writeText(v); b.textContent='Copiado!'; }
+    catch(_){
+      const code=b.closest('.row').querySelector('code'), r=document.createRange(); r.selectNodeContents(code);
+      const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent='Selecionado';
+    }
+    setTimeout(()=>b.textContent=old,1400);
+  });
+});
+</script>
+</body>
+</html>
