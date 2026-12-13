@@ -799,15 +799,15 @@ function orderCards(){
   a.forEach(c=>grid.appendChild(c));
 }
 const artHtml=p=>p.img
-  ? `<span class="art img ${p.r}${p.full?' full':''}${p.cover?' cover':''}" style="--bg:${p.bg||'#fff'};--pos:${p.pos||'50% 40%'}"><img src="${IMGS[p.img]}" alt="${esc(T(p.t))}" loading="lazy" decoding="async">${p.pages?`<span class="pgs">${p.pages.length} ${T('pág.')}</span>`:''}</span>`
+  ? `<span class="art img ${p.r}${p.full?' full':''}${p.cover?' cover':''}" style="--bg:${p.bg||'#fff'};--pos:${p.pos||'50% 40%'}"><img src="${IMGS[p.img]}" alt="${esc(p.t)}" loading="lazy" decoding="async">${p.pages?`<span class="pgs">${p.pages.length} ${T('pág.')}</span>`:''}</span>`
   : `<span class="art ${p.r} ${p.art}"><em>${esc(T(p.label||''))}</em></span>`;
 const mediaHtml=(k,alt)=>{const s=IMGS[k];return /\.mp4$/.test(s)?`<video src="${s}" poster="${IMGS[k.replace('v','p')]||''}" autoplay muted loop playsinline preload="auto" aria-label="${esc(alt)}"></video>`:`<img src="${s}" alt="${esc(alt)}">`};
-const galHtml=p=>`<span class="art img gal ${p.r}" style="--bg:#18181D" data-g="0"><span class="gs">${mediaHtml(p.pages[0],T(p.t)+', '+T('página')+' 1')}</span><button type="button" class="gnav prev" aria-label="${T('Página anterior')}">&#8249;</button><button type="button" class="gnav next" aria-label="${T('Próxima página')}">&#8250;</button><span class="gcount">1 / ${p.pages.length}</span></span>`;
+const galHtml=p=>`<span class="art img gal ${p.r}" style="--bg:#18181D" data-g="0"><span class="gs">${mediaHtml(p.pages[0],p.t+', '+T('página')+' 1')}</span><button type="button" class="gnav prev" aria-label="${T('Página anterior')}">&#8249;</button><button type="button" class="gnav next" aria-label="${T('Próxima página')}">&#8250;</button><span class="gcount">1 / ${p.pages.length}</span></span>`;
 let curP=null;
 function galGo(d){
   const g=dlg.querySelector('.gal'); if(!g||!curP) return;
   const n=curP.pages.length; let i=(+g.dataset.g+d+n)%n; g.dataset.g=i;
-  g.classList.remove('tall'); g.querySelector('.gs').innerHTML=mediaHtml(curP.pages[i],T(curP.t)+', '+T('página')+' '+(i+1));
+  g.classList.remove('tall'); g.querySelector('.gs').innerHTML=mediaHtml(curP.pages[i],curP.t+', '+T('página')+' '+(i+1));
   g.querySelector('.gcount').textContent=(i+1)+' / '+n;
 }
 document.addEventListener('load',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.closest){const g=im.closest('.gal');if(g){g.classList.toggle('tall',im.naturalHeight>im.naturalWidth*1.8);const s=g.querySelector('.gs');if(s)s.scrollTop=0}}},true);
@@ -817,7 +817,7 @@ grid.innerHTML = PROJECTS.map((p,i)=>`
     <span class="sk">
       ${artHtml(p)}
       <span class="meta">
-        <span class="ttl">${esc(T(p.t))}</span>
+        <span class="ttl">${esc(p.t)}</span>
         <span class="tags">${subsOf(p).map(s=>`<i class="sub">${esc(T(s))}</i>`).join('')}</span><span class="tags">${p.services.slice(0,3).map(s=>`<i>${esc(T(s))}</i>`).join('')}</span>
       </span>
     </span>
@@ -866,7 +866,7 @@ grid.addEventListener('click',e=>{
     ${p.pages?galHtml(p):artHtml(p)}
     <div class="body"><div class="bl">
       <span class="tag" style="color:var(--purple);font-weight:700">${esc(T(p.cat))}${subsOf(p).length?' // '+esc(subsOf(p).map(T).join(' / ')):''}${p.year?' // '+esc(p.year):''}</span>
-      <h3>${esc(T(p.t))}</h3>
+      <h3>${esc(p.t)}</h3>
       ${p.real?'':'<span class="ex" style="justify-self:start;margin:0">'+T('projeto de exemplo')+'</span>'}
       <p style="margin:0">${esc(T(p.desc))}</p></div><div class="br">
       <div><h4>${T('Serviços')}</h4><div class="tags">${p.services.map(s=>`<i>${esc(T(s))}</i>`).join('')}</div></div>
@@ -944,12 +944,12 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
     grid.querySelectorAll('.proj').forEach(c=>{
       const p=PROJECTS[+c.dataset.i];
       c.querySelector('.badge').textContent=T(p.cat);
-      c.querySelector('.ttl').textContent=T(p.t);
+      c.querySelector('.ttl').textContent=p.t;
       const subs=c.querySelectorAll('.tags i.sub'), s=subsOf(p);
       subs.forEach((el,i)=>el.textContent=T(s[i]));
       const sv=[...c.querySelectorAll('.tags')].pop().querySelectorAll('i');
       sv.forEach((el,i)=>el.textContent=T(p.services[i]));
-      const im=c.querySelector('img'); if(im) im.alt=T(p.t);
+      const im=c.querySelector('img'); if(im) im.alt=p.t;
       const pg=c.querySelector('.pgs'); if(pg) pg.textContent=p.pages.length+' '+T('pág.');
     });
     document.querySelectorAll('#chips .chip,#subchips .chip').forEach(b=>{b.textContent=T(b.dataset.v===''?'Todos':b.dataset.v)});
@@ -965,8 +965,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
     if(save){ try{localStorage.setItem('lang',l)}catch(_){} }
   }
   document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('.lg'); if(b) setLang(b.dataset.l,true)});
-  let start='pt';
-  try{ start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'pt' }catch(_){}
+  let start=null;
+  try{ start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang') }catch(_){}
+  if(!start){
+    const nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt']);
+    for(const x of nl){ const c=String(x).toLowerCase().slice(0,2); if(['pt','en','es'].includes(c)){ start=c; break; } }
+  }
+  if(!start) start='pt';
   if(start!=='pt') setLang(start,false);
 })();
 </script>
